@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ALDANA | تفاصيل الحجز</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:
+        radial-gradient(circle at 10% 40%,rgba(0,180,255,.18),transparent 25%),
+        radial-gradient(circle at 90% 20%,rgba(0,100,255,.12),transparent 25%),
+        #040911;
+    color:#fff;
+    min-height:100vh;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle,#fff 1px,transparent 1px);
+    background-size:90px 90px;
+    opacity:.14;
+}
+
+header{
+    position:relative;
+    z-index:2;
+    padding:25px 45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    width:185px;
+}
+
+.back{
+    color:#5ee4fa;
+    text-decoration:none;
+    font-size:17px;
+}
+
+.page-title{
+    text-align:center;
+    margin:25px 20px 35px;
+}
+
+.page-title h1{
+    font-size:38px;
+}
+
+.page-title p{
+    color:#bbb;
+    margin-top:8px;
+}
+
+.container{
+    width:min(1100px,94%);
+    margin:auto;
+    position:relative;
+    z-index:1;
+}
+
+.selected{
+    border:1px solid #eab23f;
+    border-radius:22px;
+    background:rgba(8,25,42,.9);
+    padding:25px 30px;
+    margin-bottom:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.selected h2{
+    color:#efb63f;
+    font-size:23px;
+}
+
+.selected-price{
+    color:#efb63f;
+    font-size:32px;
+    font-weight:800;
+}
+
+.form-box{
+    border:1px solid #334b63;
+    border-radius:22px;
+    background:rgba(7,23,40,.9);
+    padding:35px;
+    margin-bottom:25px;
+}
+
+.section-title{
+    color:#5de1fa;
+    font-size:24px;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+}
+
+.field.full{
+    grid-column:1/-1;
+}
+
+label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    border:1px solid #47627b;
+    background:#081c30;
+    color:#fff;
+    border-radius:12px;
+    padding:14px 15px;
+    font-family:inherit;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#5ee4fa;
+    box-shadow:0 0 0 2px rgba(94,228,250,.1);
+}
+
+textarea{
+    min-height:150px;
+    resize:vertical;
+}
+
+input[type="file"]{
+    padding:11px;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.option{
+    border:1px solid #3c566e;
+    border-radius:12px;
+    padding:13px;
+    background:#091c31;
+}
+
+.option label{
+    margin:0;
+    cursor:pointer;
+}
+
+.option input{
+    width:auto;
+    margin-left:8px;
+}
+
+.summary{
+    border:1px solid #eab23f;
+    border-radius:22px;
+    background:#08192b;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-bottom:1px solid #283c50;
+}
+
+.summary-row:last-child{
+    border:0;
+}
+
+.total{
+    font-size:28px;
+    font-weight:800;
+    color:#efb63f;
+}
+
+.pay-box{
+    border:1px solid #3e5870;
+    border-radius:22px;
+    padding:30px;
+    background:#081a2d;
+    margin-bottom:30px;
+}
+
+.pay-method{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.pay-method label{
+    flex:1;
+    min-width:180px;
+    border:1px solid #3e5870;
+    padding:17px;
+    border-radius:13px;
+    cursor:pointer;
+    text-align:center;
+}
+
+.pay-method input{
+    width:auto;
+    margin-left:8px;
+}
+
+.submit{
+    width:100%;
+    border:0;
+    border-radius:15px;
+    padding:17px;
+    background:#efb63f;
+    color:#101820;
+    font-family:inherit;
+    font-size:22px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.note{
+    color:#999;
+    text-align:center;
+    margin-top:15px;
+    font-size:13px;
+}
+
+.success{
+    display:none;
+    text-align:center;
+   border:1px solid #55dff7;
+    border-radius:22px;
+    padding:45px;
+    margin-bottom:50px;
+    background:#081a2d;
+}
+
+.success h2{
+    color:#5ee4fa;
+    margin-bottom:15px;
+}
+
+.booking-card{
+    margin:25px auto;
+    max-width:600px;
+    background:#f4efdf;
+    color:#17202a;
+    border-radius:18px;
+    padding:30px;
+    text-align:right;
+}
+
+.booking-card img{
+    display:block;
+    width:130px;
+    margin:0 auto 20px;
+}
+
+.booking-card h3{
+    text-align:center;
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+.booking-card p{
+    padding:8px 0;
+    border-bottom:1px solid #ddd;
+}
+
+@media(max-width:700px){
+
+    header{
+        padding:20px;
+    }
+
+    .logo{
+        width:140px;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+
+    .options{
+        grid-template-columns:1fr;
+    }
+
+    .selected{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .form-box,
+    .summary,
+    .pay-box{
+        padding:22px;
+    }
+
+    .page-title h1{
+        font-size:29px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <img src="logo.png" class="logo" alt="ALDANA">
+
+    <a href="index.html" class="back">
+        ← العودة للباقات
+    </a>
+
+</header>
+
+
+<div class="page-title">
+
+    <h1>تفاصيل الحجز</h1>
+
+    <p>
+        أدخل بيانات مشروعك وتفاصيل طلبك للبدء في تنفيذ موقعك
+    </p>
+
+</div>
+
+
+<main class="container">
+
+
+    <!-- الباقة المختارة -->
+
+    <div class="selected">
+
+        <div>
+            <h2 id="packageName">
+                الباقة الاحترافية
+            </h2>
+
+            <p>
+                الباقة المختارة لمشروعك
+            </p>
+        </div>
+
+        <div class="selected-price">
+            <span id="packagePrice">5600</span> SR
+        </div>
+
+    </div>
+
+
+
+    <!-- بيانات العميل -->
+
+    <div class="form-box">
+
+        <div class="section-title">
+            بيانات العميل
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+
+                <label>
+                    الاسم الكامل *
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="اكتب اسمك الكامل"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    رقم الجوال *
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="05xxxxxxxx"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    البريد الإلكتروني *
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="example@email.com"
+                    required
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    اسم النشاط / المشروع *
+                </label>
+
+                <input
+                    type="text"
+                    id="business"
+                    placeholder="اسم مشروعك"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- تفاصيل المشروع -->
+
+    <div class="form-box">
+
+        <div class="section-title">
+            تفاصيل المشروع
+        </div>
+
+        <div class="grid">
+
+            <div class="field">
+
+                <label>
+                    نوع الموقع *
+                </label>
+
+                <select id="websiteType">
+
+                    <option value="">
+                        اختر نوع الموقع
+                    </option>
+
+                    <option>
+                        موقع شركة
+                    </option>
+
+                    <option>
+                        متجر إلكتروني
+                    </option>
+
+                    <option>
+                        موقع شخصي
+                    </option>
+
+                    <option>
+                        منصة إلكترونية
+               </option>
+
+                    <option>
+                        مدونة
+                    </option>
+
+                    <option>
+                        أخرى
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    رابط موقعك / Portfolio
+                </label>
+
+                <input
+                    type="url"
+                    id="portfolio"
+                    placeholder="https://"
+                >
+
+            </div>
+
+
+            <div class="field full">
+
+                <label>
+                    اشرح لنا المطلوب بالتفصيل *
+                </label>
+
+                <textarea
+                    id="details"
+                    placeholder="اكتب فكرتك، الصفحات المطلوبة، الألوان، الوظائف، وأي تفاصيل أخرى..."
+                    required
+                ></textarea>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- الملفات -->
+
+    <div class="form-box">
+
+        <div class="section-title">
+            ملفات المشروع
+        </div>
+
+        <div class="grid">
+
+            <div class="field full">
+
+                <label>
+                    ارفع الملفات والصور واللوقو
+                </label>
+
+                <input
+                    type="file"
+                    id="files"
+                    multiple
+                    accept="image/*,.pdf,.doc,.docx,.zip"
+                >
+
+            </div>
+
+        </div>
+
+        <div class="note">
+            يمكنك اختيار أكثر من ملف في نفس الوقت.
+        </div>
+
+    </div>
+
+
+
+    <!-- الإضافات -->
+
+    <div class="form-box">
+
+        <div class="section-title">
+            الإضافات المطلوبة
+        </div>
+
+        <div class="options">
+
+            <div class="option">
+                <label>
+                    <input
+                        type="checkbox"
+                        value="دفع إلكتروني"
+                        class="extra"
+                        data-price="0"
+                    >
+                    دفع إلكتروني
+                </label>
+            </div>
+
+
+            <div class="option">
+                <label>
+                    <input
+                        type="checkbox"
+                        value="ربط واتساب"
+                        class="extra"
+                        data-price="0"
+                    >
+                    ربط واتساب
+                </label>
+            </div>
+
+
+            <div class="option">
+                <label>
+                    <input
+                        type="checkbox"
+                        value="نظام حجز"
+                        class="extra"
+                        data-price="0"
+                    >
+                    نظام حجز
+                </label>
+            </div>
+
+
+            <div class="option">
+                <label>
+                    <input
+                        type="checkbox"
+                        value="قاعدة بيانات"
+                        class="extra"
+                        data-price="0"
+                    >
+                    قاعدة بيانات
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- الملخص -->
+
+    <div class="summary">
+
+        <div class="section-title">
+            ملخص الطلب
+        </div>
+
+        <div class="summary-row">
+
+            <span>
+                الباقة
+            </span>
+
+            <strong id="summaryPackage">
+                الباقة الاحترافية
+            </strong>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                سعر الباقة
+            </span>
+
+            <strong>
+                <span id="summaryPrice">
+                    5600
+                </span>
+                SR
+            </strong>
+
+        </div>
+
+
+        <div class="summary-row">
+
+            <span>
+                الإجمالي
+            </span>
+
+            <strong class="total">
+
+                <span id="total">
+                    5600
+                </span>
+
+                SR
+
+            </strong>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- الدفع -->
+    <div class="pay-box">
+
+        <div class="section-title">
+            طريقة الدفع
+        </div>
+
+        <div class="pay-method">
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="apple-pay"
+                    checked
+                >
+
+                 Apple Pay
+
+            </label>
+
+
+            <label>
+
+                <input
+                    type="radio"
+                    name="payment"
+                    value="card"
+                >
+
+                💳 بطاقة بنكية
+
+            </label>
+
+        </div>
+
+        <div class="note">
+            سيتم ربط الدفع الفعلي عبر بوابة دفع تدعم Apple Pay عند تجهيز حساب التاجر.
+        </div>
+
+    </div>
+
+
+
+    <button
+        class="submit"
+        onclick="submitBooking()"
+    >
+        تأكيد الطلب والمتابعة للدفع
+    </button>
+
+
+    <!-- النجاح -->
+
+    <div class="success" id="success">
+
+        <h2>
+            تم تجهيز طلبك بنجاح ✓
+        </h2>
+
+        <p>
+            هذه بطاقة الحجز الخاصة بك
+        </p>
+
+
+        <div class="booking-card">
+
+            <img src="logo.png" alt="ALDANA">
+
+            <h3>
+                تأكيد الحجز
+            </h3>
+
+            <p>
+                <strong>الباقة:</strong>
+                <span id="cardPackage"></span>
+            </p>
+
+            <p>
+                <strong>العميل:</strong>
+                <span id="cardName"></span>
+            </p>
+
+            <p>
+                <strong>الجوال:</strong>
+                <span id="cardPhone"></span>
+            </p>
+
+            <p>
+                <strong>البريد:</strong>
+                <span id="cardEmail"></span>
+            </p>
+
+            <p>
+                <strong>المشروع:</strong>
+                <span id="cardBusiness"></span>
+            </p>
+
+            <p>
+                <strong>السعر:</strong>
+                <span id="cardPrice"></span> SR
+            </p>
+
+            <p>
+                <strong>حالة الحجز:</strong>
+                بانتظار إتمام الدفع
+            </p>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+/* =========================
+   ربط Supabase
+========================= */
+
+const SUPABASE_URL = https://maqvayiabyxmdodzfaup.supabase.co;
+const SUPABASE_PUBLISHABLE_KEY = sb_publishable_0OgkyZ8a8ckNol17t4Lv5Q_4L6WL-Q7;
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =========================
+   قراءة الباقة من الرابط
+========================= */
+
+const params = new URLSearchParams(window.location.search);
+
+const packageName =
+    params.get("package") || "الباقة الاحترافية";
+
+const packagePrice =
+    Number(params.get("price")) || 5600;
+
+
+/* =========================
+   عرض بيانات الباقة
+========================= */
+
+document.getElementById("packageName").textContent =
+    packageName;
+
+document.getElementById("packagePrice").textContent =
+    packagePrice;
+
+document.getElementById("summaryPackage").textContent =
+    packageName;
+
+document.getElementById("summaryPrice").textContent =
+    packagePrice;
+
+document.getElementById("total").textContent =
+    packagePrice;
+
+
+/* =========================
+   حساب الإضافات
+========================= */
+
+document.querySelectorAll(".extra").forEach(function(extra){
+
+    extra.addEventListener("change", updateTotal);
+
+});
+
+
+function updateTotal(){
+
+    let total = packagePrice;
+
+    document.querySelectorAll(".extra:checked")
+    .forEach(function(extra){
+
+        total += Number(extra.dataset.price || 0);
+
+    });
+
+    document.getElementById("total").textContent = total;
+
+}
+
+
+/* =========================
+   إرسال الطلب إلى Supabase
+========================= */
+
+async function submitBooking(){
+
+    const name =
+        document.getElementById("fullName").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const business =
+        document.getElementById("business").value.trim();
+
+    const type =
+        document.getElementById("websiteType").value;
+
+    const portfolio =
+        document.getElementById("portfolio").value.trim();
+
+    const details =
+        document.getElementById("details").value.trim();
+
+
+    /* الإضافات */
+
+    const extras = [];
+
+    document.querySelectorAll(".extra:checked")
+    .forEach(function(extra){
+
+        extras.push(extra.value);
+
+    });
+
+
+    /* طريقة الدفع */
+
+    const paymentElement =
+        document.querySelector('input[name="payment"]:checked');
+
+    const payment =
+        paymentElement ? paymentElement.value : "";
+
+
+    /* السعر النهائي */
+
+    const total =
+        Number(document.getElementById("total").textContent);
+
+
+    /* التحقق من البيانات */
+
+    if(
+        !name ||
+        !phone ||
+        !email ||
+        !business ||
+        !type ||
+        !details
+    ){
+
+        alert("فضلاً أكمل جميع البيانات المطلوبة.");
+
+        return;
+
+    }
+
+
+    /* منع الضغط أكثر من مرة */
+
+    const submitButton =
+        document.querySelector(".submit");
+
+    submitButton.disabled = true;
+
+    submitButton.textContent =
+        "جاري إرسال الطلب...";
+
+
+    /* تجميع تفاصيل المشروع */
+
+    const projectDetails = `
+اسم النشاط / المشروع:
+${business}
+
+نوع الموقع:
+${type}
+
+رابط الموقع / Portfolio:
+${portfolio || "لم يتم إدخاله"}
+
+تفاصيل المشروع:
+${details}
+
+الإضافات المطلوبة:
+${extras.length ? extras.join("، ") : "لا توجد إضافات"}
+
+طريقة الدفع:
+${payment}
+
+حالة الدفع:
+بانتظار إتمام الدفع
+`;
+
+
+    try{
+
+        /* =========================
+           إرسال البيانات إلى جدول orders
+        ========================= */
+
+        const { data, error } = await supabase
+            .from("orders")
+            .insert([
+                {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    package: packageName,
+                    details: projectDetails,
+                    amount: total,
+                    status: "بانتظار الدفع"
+                }
+            ])
+            .select();
+
+
+        /* في حالة وجود خطأ */
+
+        if(error){
+
+            console.error("Supabase Error:", error);
+
+            alert(
+                "حدث خطأ أثناء إرسال الطلب.\n\n" +
+                "تأكدي من إعدادات Supabase و RLS."
+            );
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+                "تأكيد الطلب والمتابعة للدفع";
+
+            return;
+
+        }
+
+
+        /* =========================
+           عرض بطاقة الحجز
+        ========================= */
+
+        document.getElementById("cardPackage").textContent =
+            packageName;
+
+        document.getElementById("cardName").textContent =
+            name;
+
+        document.getElementById("cardPhone").textContent =
+            phone;
+
+        document.getElementById("cardEmail").textContent =
+            email;
+
+        document.getElementById("cardBusiness").textContent =
+            business;
+
+        document.getElementById("cardPrice").textContent =
+            total;
+
+
+        document.getElementById("success").style.display =
+            "block";
+
+
+        document.getElementById("success")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+
+        /* زر بعد نجاح الطلب */
+
+        submitButton.textContent =
+            "تم إرسال الطلب ✓";
+
+
+        /*
+          الدفع الفعلي Apple Pay / البطاقة
+          نربطه لاحقاً ببوابة دفع حقيقية.
+        */
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        alert(
+            "تعذر الاتصال بقاعدة البيانات."
+        );
+
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            "تأكيد الطلب والمتابعة للدفع";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

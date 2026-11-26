@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALDANA | باقات تطوير التطبيقات</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            background:
+                linear-gradient(rgba(5, 18, 40, .2), rgba(5, 10, 30, .3)),
+                url("app-background.jpg") center / cover no-repeat fixed;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 50%;
+            background: rgba(10, 25, 45, .65);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            font-size: 27px;
+            text-decoration: none;
+            transition: .3s;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            transform: translateX(5px);
+            background: rgba(40, 90, 150, .8);
+        }
+
+        .header {
+            padding-top: 25px;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+            font-size: 38px;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, .5);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, .75);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            align-items: stretch;
+            gap: 22px;
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .plan {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 365px;
+            padding: 25px 22px;
+            border: 1px solid rgba(170, 190, 210, .35);
+            border-radius: 15px;
+            background: linear-gradient(145deg, rgba(38, 44, 50, .88), rgba(22, 29, 35, .95));
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, .025), 0 5px 18px rgba(0, 0, 0, .25);
+            backdrop-filter: blur(8px);
+            transition: .35s;
+        }
+
+        .plan:hover {
+            transform: translateY(-7px);
+            border-color: rgba(255, 180, 100, .7);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+        }
+
+        .popular {
+            border: 2px solid rgba(80, 150, 255, .8);
+            background: linear-gradient(145deg, rgba(40, 55, 70, .92), rgba(25, 31, 40, .96));
+        }
+
+        .popular-label {
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            width: 75%;
+            padding: 8px;
+            transform: translateX(-50%);
+            border-radius: 0 0 12px 12px;
+            background: linear-gradient(90deg, #458ff5, #ff8b45);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .plan-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, .15);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .12);
+            font-size: 22px;
+        }
+
+        .plan h2 {
+            margin-bottom: 18px;
+            font-size: 24px;
+        }
+
+        .price {
+            margin-bottom: 15px;
+            color: #ffad70;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .basic .price {
+            color: #63a8ff;
+        }
+
+        .popular .price {
+            color: #ff9b67;
+        }
+
+        .divider {
+            width: 100%;
+            height: 1px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, .15);
+        }
+
+        .features {
+            flex: 1;
+            color: rgba(255, 255, 255, .9);
+            font-size: 16px;
+            line-height: 2;
+            list-style: none;
+        }
+
+        .features li::before {
+            content: "•";
+            margin-left: 8px;
+            color: #ff9d62;
+            font-size: 18px;
+        }
+
+        .order-button {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid rgba(100, 170, 255, .8);
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(60, 120, 220, .5), rgba(70, 100, 160, .5));
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .order-button:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, #4d8ff5, #ff8b55);
+        }
+
+        .popular .order-button,
+        .advanced .order-button {
+            border-color: rgba(255, 160, 100, .7);
+            background: linear-gradient(90deg, rgba(70, 120, 210, .8), rgba(255, 130, 70, .8));
+        }
+
+        @media (max-width: 850px) {
+            .plans-container {
+                grid-template-columns: 1fr;
+                max-width: 450px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .header p {
+                font-size: 15px;
+            }
+
+            .back-button {
+                top: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button" title="العودة للرئيسية">←</a>
+
+    <header class="header">
+        <h1>باقات تطوير التطبيقات</h1>
+        <p>
+            وعلى أيدي أصدق تطوير التطبيقات من البداية إلى دعم التطبيق
+            <br>
+            مع التركيز على تجربة مستخدم فعّالة.
+        </p>
+    </header>
+
+    <main class="plans-container">
+        <div class="plan basic">
+            <div class="plan-icon">📱</div>
+            <h2>الباقة الأساسية</h2>
+            <div class="price">6,500 ريال</div>
+            <div class="divider"></div>
+
+            <ul class="features">
+                <li>6–10 شاشات</li>
+                <li>Android + iOS</li>
+                <li>تسجيل دخول</li>
+                <li>قاعدة بيانات</li>
+                <li>إشعارات</li>
+            </ul>
+
+            <a href="./start.html" class="order-button">ابدأ مشروعك</a>
+        </div>
+
+        <div class="plan popular">
+            <div class="popular-label">الأكثر شيوعًا</div>
+            <div class="plan-icon">📚</div>
+            <h2>الباقة المتوسطة</h2>
+            <div class="price">9,000 ريال</div>
+            <div class="divider"></div>
+
+            <ul class="features">
+                <li>10–20 شاشة</li>
+                <li>Backend</li>
+                <li>لوحة تحكم</li>
+                <li>دفع إلكتروني</li>
+                <li>إشعارات</li>
+                <li>Android + iOS</li>
+            </ul>
+
+            <a href="./start.html" class="order-button">ابدأ مشروعك</a>
+        </div>
+
+        <div class="plan advanced">
+            <div class="plan-icon">🚀</div>
+            <h2>الباقة المتقدمة</h2>
+            <div class="price">15,000</div>
+            <div class="divider"></div>
+
+            <ul class="features">
+                <li>تطبيق متكامل</li>
+                <li>لوحة تحكم متقدمة</li>
+                <li>دفع</li>
+                <li>خرائط / تتبع</li>
+                <li>أدوار مستخدمين</li>
+                <li>تكاملات</li>
+            </ul>
+
+            <a href="./start.html" class="order-button">ابدأ مشروعك</a>
+        </div>
+    </main>
+</body>
+
+</html>

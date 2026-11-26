@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بدء مشروع تطبيق | ALDANA SOFTWARE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    background: linear-gradient(rgba(5,15,30,.82), rgba(5,15,30,.9)), url("app-background.jpg") center/cover fixed;
+}
+
+.page {
+    width: 92%;
+    max-width: 980px;
+    margin: auto;
+    padding: 40px 0 60px;
+}
+
+.back {
+    position: fixed;
+    top: 22px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(15,30,50,.7);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    z-index: 10;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.header p,
+.success p {
+    color: #b9c8d8;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.step {
+    padding: 9px 15px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    color: #9daebe;
+    font-size: 13px;
+}
+
+.step.active {
+    background: #74d5ff;
+    color: #07131f;
+}
+
+.card {
+    background: rgba(20,31,45,.84);
+    border: 1px solid rgba(180,205,225,.3);
+    border-radius: 18px;
+    padding: 30px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.page-step {
+    display: none;
+}
+
+.page-step.active {
+    display: block;
+}
+
+.title {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    color: #d5e0eb;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(180,205,225,.3);
+    background: rgba(5,15,28,.7);
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8798aa;
+}
+
+select option {
+    color: black;
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.radio-group {
+    display: flex;
+    gap: 25px;
+    margin-top: 8px;
+}
+
+.radio {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+}
+
+.radio input,
+.check-row input,
+.payment-plan input {
+    width: auto;
+}
+
+.file-box {
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px dashed rgba(180,205,225,.4);
+    background: rgba(5,15,28,.4);
+}
+
+.file-box input {
+    border: none;
+    background: transparent;
+    padding: 0;
+}
+
+.section-box {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(5,15,28,.32);
+    border: 1px solid rgba(255,255,255,.12);
+}
+
+.section-box h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.contract {
+    color: #d8e3ee;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.contract p {
+    margin-bottom: 13px;
+}
+
+.agreement {
+    margin-top: 18px;
+}
+
+.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.7;
+    cursor: pointer;
+}
+
+.check-row input {
+    margin-top: 5px;
+}
+
+.payment-plans {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.payment-plan {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(5,15,28,.45);
+    cursor: pointer;
+}
+
+.payment-plan strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.payment-plan span {
+    color: #74d5ff;
+}
+
+.coupon-box {
+    margin-top: 20px;
+}
+
+.coupon-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.coupon-row input {
+    flex: 1;
+}
+
+.coupon-row button {
+    flex: 0 0 100px;
+}
+
+.coupon-message {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.price {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(116,213,255,.1);
+    border: 1px solid rgba(116,213,255,.3);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.next {
+    background: #74d5ff;
+    color: #07131f;
+}
+
+.prev {
+    background: rgba(255,255,255,.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.summary {
+    display: grid;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    color: #d8e3ee;
+}
+
+.summary-row span:last-child {
+    font-weight: bold;
+    color: white;
+    text-align: left;
+}
+
+.notice {
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(116,213,255,.08);
+    color: #c9d9e7;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.success {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(80,220,150,.15);
+    border: 1px solid rgba(80,220,150,.5);
+    color: #62e09b;
+    font-size: 38px;
+}
+
+.success h2 {
+    margin-bottom: 12px;
+}
+
+.success p {
+    line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+    .grid,
+    .payment-plans {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .buttons,
+    .coupon-row {
+        flex-direction: column;
+    }
+
+    .coupon-row button {
+        flex: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<a href="تطبيقات.html" class="back">←</a>
+
+<div class="page">
+    <div class="header">
+        <h1>ابدأ مشروع تطبيقك</h1>
+        <p>أدخل بيانات مشروعك وسنبدأ معك خطوة بخطوة</p>
+    </div>
+
+    <div class="steps">
+        <div class="step active" id="step1">1. بيانات المشروع</div>
+        <div class="step" id="step2">2. البنود والدفع</div>
+        <div class="step" id="step3">3. ملخص الطلب</div>
+        <div class="step" id="step4">4. تأكيد المشروع</div>
+    </div>
+
+    <div class="card">
+        <section class="page-step active" id="page1">
+            <h2 class="title">بيانات المشروع</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="name">الاسم *</label>
+                    <input id="name" type="text" placeholder="أدخل اسمك">
+                </div>
+
+                <div class="field">
+                    <label for="phone">رقم الجوال *</label>
+                    <input id="phone" type="tel" placeholder="05xxxxxxxx">
+                </div>
+
+                <div class="field">
+                    <label for="email">البريد الإلكتروني *</label>
+                    <input id="email" type="email" placeholder="example@gmail.com" autocomplete="email">
+                </div>
+
+                <div class="field">
+                    <label for="appName">اسم التطبيق *</label>
+                    <input id="appName" type="text" placeholder="اسم التطبيق">
+                </div>
+
+                <div class="field full">
+                    <label for="idea">فكرة التطبيق *</label>
+                    <textarea id="idea" placeholder="اكتب فكرة التطبيق بالتفصيل"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="appType">نوع التطبيق</label>
+                    <select id="appType">
+                        <option>تطبيق رياضي</option>
+                        <option>تطبيق مطاعم</option>
+                        <option>تطبيق تعليمي</option>
+                        <option>تطبيق شركات</option>
+                        <option>تطبيق تجارة إلكترونية</option>
+                        <option>تطبيق آخر</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="platform">المنصات المطلوبة</label>
+                    <select id="platform">
+                        <option>iOS</option>
+                        <option>Android</option>
+                        <option>iOS + Android</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="features">أهم الخصائص المطلوبة</label>
+                    <textarea id="features" placeholder="مثال: تسجيل دخول، دفع إلكتروني، إشعارات، خرائط..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label>هل لديك تصميم جاهز؟</label>
+                    <div class="radio-group">
+                        <label class="radio"><input type="radio" name="design" value="نعم"> نعم</label>
+                        <label class="radio"><input type="radio" name="design" value="لا" checked> لا</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>هل تحتاج لوحة تحكم؟</label>
+                    <div class="radio-group">
+                        <label class="radio"><input type="radio" name="dashboard" value="نعم"> نعم</label>
+                        <label class="radio"><input type="radio" name="dashboard" value="لا" checked> لا</label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label>هل يحتاج التطبيق دفع إلكتروني؟</label>
+                    <div class="radio-group">
+                        <label class="radio"><input type="radio" name="onlinePayment" value="نعم"> نعم</label>
+                        <label class="radio"><input type="radio" name="onlinePayment" value="لا" checked> لا</label>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label for="files">إرفاق الملفات والتصاميم</label>
+                    <div class="file-box">
+                        <input id="files" type="file" multiple>
+                    </div>
+                </div>
+
+                <div class="field full">
+                    <label for="notes">ملاحظات إضافية</label>
+                    <textarea id="notes" placeholder="أي ملاحظات إضافية"></textarea>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="next" type="button" onclick="goToTerms()">متابعة</button>
+            </div>
+        </section>
+
+        <section class="page-step" id="page2">
+            <h2 class="title">البنود وطريقة الدفع</h2>
+
+            <div class="notice">يرجى قراءة البنود والموافقة عليها قبل متابعة الطلب.</div>
+
+            <div class="section-box">
+                <h3>بنود تنفيذ المشروع</h3>
+
+                <div class="contract">
+                    <p><strong>1. تنفيذ المشروع:</strong> يتم تنفيذ المشروع وفق الباقة المختارة والبيانات والمتطلبات المقدمة من العميل.</p>
+                    <p><strong>2. صحة البيانات:</strong> يقر العميل بصحة جميع البيانات والمعلومات والملفات التي يقدمها.</p>
+                    <p><strong>3. قيمة المشروع:</strong> قيمة المشروع حسب الباقة المختارة، وأي إضافات خارج نطاقها يتم الاتفاق عليها بشكل مستقل.</p>
+                    <p><strong>4. الدفع:</strong> يمكن اختيار الدفع كاملًا قبل بدء التنفيذ أو على دفعتين بنسبة 50% + 50%.</p>
+                    <p><strong>5. التأخر في السداد:</strong> يحق للطرف الأول تعليق العمل مؤقتًا عند تأخر أي دفعة مستحقة، ولا يتحمل مسؤولية التأخير الناتج عن ذلك.</p>
+                    <p><strong>6. متطلبات المشروع:</strong> يلتزم العميل بتوفير المحتوى والملفات والتصاميم والموافقات المطلوبة. ويحق تمديد مدة التنفيذ بقدر مدة التأخير في توفيرها.</p>
+                    <p><strong>7. التعديلات والإضافات:</strong> أي طلبات خارج نطاق الباقة قد تخضع لتكلفة ومدة إضافية بعد الاتفاق عليها.</p>
+                    <p><strong>8. التسليم:</strong> يتم التسليم وفق المتطلبات المتفق عليها وبعد استكمال الالتزامات المالية المستحقة.</p>
+                    <p><strong>9. فسخ الاتفاق:</strong> يحق لأي طرف طلب فسخ الاتفاق بإشعار كتابي قبل 15 يومًا، مع تسوية المبالغ المستحقة عن الأعمال المنفذة حتى تاريخ الفسخ.</p>
+                </div>
+
+                <div class="agreement">
+                    <label class="check-row">
+                        <input type="checkbox" id="contractAgree">
+                        <span>أقر بأنني قرأت البنود وأوافق عليها وأقر بصحة البيانات التي قدمتها.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <h3>طريقة الدفع</h3>
+
+                <div class="payment-plans">
+                    <label class="payment-plan">
+                        <input type="radio" name="paymentPlan" value="full" checked>
+                        <div>
+                            <strong>دفعة كاملة</strong>
+                            <span>سداد كامل قيمة المشروع</span>
+                        </div>
+                    </label>
+
+                    <label class="payment-plan">
+                        <input type="radio" name="paymentPlan" value="half">
+                        <div>
+                            <strong>دفعتان 50% + 50%</strong>
+                            <span>50% عند بدء التنفيذ و50% قبل التسليم</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="coupon-box">
+                    <label for="couponCode">كود الخصم</label>
+                    <div class="coupon-row">
+                        <input id="couponCode" type="text" placeholder="أدخل كود الخصم" autocomplete="off">
+                        <button type="button" class="prev" onclick="applyCoupon()">تطبيق</button>
+                    </div>
+                    <small class="coupon-message" id="couponMessage"></small>
+                </div>
+
+                <div class="price">
+                    <span>المبلغ المستحق</span>
+                    <span id="paymentPrice">9,000 ريال</span>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="prev" type="button" onclick="showPage(1)">رجوع</button>
+                <button class="next" type="button" onclick="goToSummary()">متابعة إلى ملخص الطلب</button>
+            </div>
+        </section>
+
+        <section class="page-step" id="page3">
+            <h2 class="title">ملخص الطلب</h2>
+
+            <div class="summary">
+                <div class="summary-row"><span>الاسم</span><span id="summaryName">-</span></div>
+                <div class="summary-row"><span>رقم الجوال</span><span id="summaryPhone">-</span></div>
+                <div class="summary-row"><span>البريد الإلكتروني</span><span id="summaryEmail">-</span></div>
+                <div class="summary-row"><span>اسم التطبيق</span><span id="summaryApp">-</span></div>
+                <div class="summary-row"><span>نوع التطبيق</span><span id="summaryType">-</span></div>
+                <div class="summary-row"><span>المنصات</span><span id="summaryPlatform">-</span></div>
+                <div class="summary-row"><span>التصميم الجاهز</span><span id="summaryDesign">-</span></div>
+                <div class="summary-row"><span>لوحة التحكم</span><span id="summaryDashboard">-</span></div>
+                <div class="summary-row"><span>الدفع الإلكتروني</span><span id="summaryOnlinePayment">-</span></div>
+                <div class="summary-row"><span>طريقة الدفع</span><span id="summaryPaymentPlan">-</span></div>
+                <div class="summary-row"><span>الخصم</span><span id="summaryDiscount">لا يوجد</span></div>
+            </div>
+
+            <div class="price">
+                <span>المبلغ المستحق</span>
+                <span id="summaryPrice">9,000 ريال</span>
+            </div>
+
+            <div class="buttons">
+                <button class="prev" type="button" onclick="showPage(2)">رجوع</button>
+                <button class="next" type="button" onclick="showPage(4)">تأكيد وإرسال الطلب</button>
+            </div>
+        </section>
+
+        <section class="page-step" id="page4">
+            <div class="success" id="confirmationBox">
+                <div class="success-icon">✓</div>
+                <h2>تأكيد المشروع</h2>
+                <p>راجع بيانات طلبك، ثم اضغط على «تأكيد وإرسال الطلب» لإرسال الطلب.</p>
+
+                <div class="price">
+                    <span>المبلغ المستحق</span>
+                    <span id="confirmPrice">9,000 ريال</span>
+                </div>
+
+                <div class="buttons">
+                    <button class="prev" type="button" onclick="showPage(3)">رجوع</button>
+                    <button class="next" type="button" onclick="confirmProject()">تأكيد وإرسال الطلب</button>
+                </div>
+            </div>
+
+            <div class="success" id="successBox" style="display:none">
+                <div class="success-icon">✓</div>
+                <h2>تم إرسال طلبك بنجاح</h2>
+                <p>شكرًا لك. تم تسجيل مشروعك بنجاح، وسنتواصل معك بعد مراجعة الطلب.</p>
+
+                <div class="price">
+                    <span>رقم الطلب</span>
+                    <span id="orderNumber">-</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+const BASE_PRICE = 9000;
+let discountApplied = false;
+let paymentPlan = "full";
+
+const $ = id => document.getElementById(id);
+
+const formatSAR = amount =>
+    amount.toLocaleString("ar-SA") + " ريال";
+
+function calculatePrice() {
+    let total = discountApplied ? BASE_PRICE * 0.7 : BASE_PRICE;
+    return paymentPlan === "half" ? total / 2 : total;
+}
+
+function updatePrice() {
+    const price = formatSAR(calculatePrice());
+
+    ["paymentPrice", "summaryPrice", "confirmPrice"].forEach(id => {
+        $(id).textContent = price;
+    });
+}
+
+document.querySelectorAll('input[name="paymentPlan"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+        paymentPlan = radio.value;
+        updatePrice();
+    });
+});
+
+function applyCoupon() {
+    const coupon = $("couponCode").value.trim().toLowerCase();
+    const message = $("couponMessage");
+
+    discountApplied = coupon === "da77";
+
+    message.textContent = discountApplied
+        ? "تم تطبيق خصم 30% بنجاح."
+        : coupon ? "كود الخصم غير صحيح." : "";
+
+    message.style.color = discountApplied ? "#62e09b" : "#ff9b9b";
+    updatePrice();
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function goToTerms() {
+    const requiredFields = ["name", "phone", "email", "appName", "idea"];
+
+    for (const id of requiredFields) {
+        if (!$ (id).value.trim()) {
+            $(id).focus();
+            alert("فضلاً أكمل جميع البيانات المطلوبة.");
+            return;
+        }
+    }
+
+    const email = $("email").value.trim();
+
+    if (!isValidEmail(email)) {
+        $("email").focus();
+        alert("فضلاً أدخل بريدًا إلكترونيًا صحيحًا، مثل: example@gmail.com");
+        return;
+    }
+
+    showPage(2);
+}
+
+function goToSummary() {
+    if (!$("contractAgree").checked) {
+        alert("فضلاً اقرأ البنود ووافق عليها قبل المتابعة.");
+        return;
+    }
+
+    const fields = {
+        summaryName: "name",
+        summaryPhone: "phone",
+        summaryEmail: "email",
+        summaryApp: "appName",
+        summaryType: "appType",
+        summaryPlatform: "platform"
+    };
+
+    Object.entries(fields).forEach(([summaryId, fieldId]) => {
+        $(summaryId).textContent = $(fieldId).value;
+    });
+
+    const radioFields = {
+        summaryDesign: "design",
+        summaryDashboard: "dashboard",
+        summaryOnlinePayment: "onlinePayment"
+    };
+
+    Object.entries(radioFields).forEach(([summaryId, name]) => {
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        $(summaryId).textContent = selected ? selected.value : "-";
+    });
+
+    $("summaryPaymentPlan").textContent =
+        paymentPlan === "full" ? "دفعة كاملة" : "دفعتان 50% + 50%";
+
+    $("summaryDiscount").textContent = discountApplied ? "30%" : "لا يوجد";
+
+    updatePrice();
+    showPage(3);
+}
+
+function showPage(number) {
+    document.querySelectorAll(".page-step, .step").forEach(element => {
+        element.classList.remove("active");
+    });
+
+    $("page" + number).classList.add("active");
+    $("step" + number).classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function confirmProject() {
+    $("orderNumber").textContent =
+        "ALD-" + Math.floor(100000 + Math.random() * 900000);
+
+    $("confirmationBox").style.display = "none";
+    $("successBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>

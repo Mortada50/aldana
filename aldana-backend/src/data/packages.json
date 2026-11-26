@@ -1,0 +1,121 @@
+{
+  "websites": [
+    {
+      "id": "simple",
+      "category": "website",
+      "name": "الباقة البسيطة",
+      "price": 2500,
+      "originalPrice": 2000,
+      "colorClass": "simple",
+      "badge": null,
+      "isActive": true,
+      "features": [
+        "تصميم 4 صفحات",
+        "تصميم متجاوب مع جميع الأجهزة",
+        "رفع المحتوى الأساسي",
+        "دعم فني مجاني مرتين فقط"
+      ]
+    },
+    {
+      "id": "medium",
+      "category": "website",
+      "name": "الباقة المتوسطة",
+      "price": 3000,
+      "originalPrice": 3500,
+      "colorClass": "medium",
+      "badge": null,
+      "isActive": true,
+      "features": [
+        "تصميم 6 صفحات",
+        "تصميم متجاوب مع جميع الأجهزة",
+        "رفع وتنظيم المحتوى",
+        "تحسين محركات البحث SEO",
+        "دعم فني لمدة شهر"
+      ]
+    },
+    {
+      "id": "pro",
+      "category": "website",
+      "name": "الباقة الاحترافية",
+      "price": 5600,
+      "originalPrice": 6500,
+      "colorClass": "pro",
+      "badge": "الأكثر طلباً",
+      "isActive": true,
+      "features": [
+        "تصميم صفحات غير محدودة",
+        "تصميم متقدم واحترافي",
+        "تحسين محركات البحث SEO",
+        "ربط تحليلات الموقع",
+        "نظام إدارة محتوى متكامل",
+        "دعم فني لمدة 3 أشهر"
+      ]
+    }
+  ],
+  "applications": [
+    {
+      "id": "basic",
+      "category": "application",
+      "name": "الباقة الأساسية",
+      "price": 6500,
+      "originalPrice": 7500,
+      "colorClass": "basic",
+      "badge": null,
+      "popular": false,
+      "popularLabel": null,
+      "isActive": true,
+      "features": [
+        "6–10 شاشات",
+        "Android + iOS",
+        "تسجيل دخول",
+        "قاعدة بيانات",
+        "إشعارات"
+      ]
+    },
+    {
+      "id": "popular",
+      "category": "application",
+      "name": "الباقة المتوسطة",
+      "price": 9000,
+      "originalPrice": 10500,
+      "colorClass": "popular",
+      "badge": "الأكثر شيوعاً",
+      "popular": true,
+      "popularLabel": "الأكثر شيوعاً",
+      "isActive": true,
+      "features": [
+        "10–20 شاشة",
+        "Backend",
+        "لوحة تحكم",
+        "دفع إلكتروني",
+        "إشعارات",
+        "Android + iOS"
+      ]
+    },
+    {
+      "id": "advanced",
+      "category": "application",
+      "name": "الباقة المتقدمة",
+      "price": 15000,
+      "originalPrice": 18000,
+      "colorClass": "advanced",
+      "badge": "تطبيق متكامل",
+      "popular": false,
+      "popularLabel": null,
+      "isActive": true,
+      "features": [
+        "تطبيق متكامل",
+        "لوحة تحكم متقدمة",
+        "دفع إلكتروني",
+        "خرائط / تتبع فوري",
+        "أدوار مستخدمين وصلاحيات",
+        "تكاملات API غير محدودة"
+      ]
+    }
+  ],
+  "coupon": {
+    "code": "ALDANA10",
+    "discountPercent": 10,
+    "isActive": true
+  }
+}

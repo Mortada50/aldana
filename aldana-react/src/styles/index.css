@@ -1,0 +1,437 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Global Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Tahoma, Arial, sans-serif;
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===== Page-specific body backgrounds ===== */
+.body-home {
+  background: #07111c;
+  color: #fff;
+}
+
+.body-about {
+  background: #091426;
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+}
+
+.body-packages {
+  font-family: 'Cairo', sans-serif;
+  background:
+    radial-gradient(circle at 15% 45%, rgba(0, 190, 255, .18), transparent 25%),
+    radial-gradient(circle at 85% 25%, rgba(0, 130, 255, .12), transparent 25%),
+    #061426;
+  color: white;
+  min-height: 100vh;
+}
+
+.body-packages::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: .15;
+  z-index: 0;
+}
+
+.body-booking {
+  font-family: 'Cairo', sans-serif;
+  background:
+    radial-gradient(circle at 10% 40%, rgba(0, 180, 255, .18), transparent 25%),
+    radial-gradient(circle at 90% 20%, rgba(0, 100, 255, .12), transparent 25%),
+    #040911;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.body-booking::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 90px 90px;
+  opacity: .14;
+  z-index: 0;
+}
+
+.body-app-packages {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  color: #fff;
+  background:
+    linear-gradient(rgba(5, 18, 40, .2), rgba(5, 10, 30, .3)),
+    url('/assets/app-background.jpg') center / cover no-repeat fixed;
+}
+
+.body-start {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  color: white;
+  background: linear-gradient(rgba(5, 15, 30, .82), rgba(5, 15, 30, .9)), url('/assets/app-background.jpg') center/cover fixed;
+}
+
+.body-solutions {
+  font-family: Tahoma, Arial, sans-serif;
+  background: #07111c;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== Navbar styles (home) ===== */
+.nav-link {
+  padding: 8px 0;
+  color: #e5e8ea;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #7dd8e7;
+}
+
+.nav-link.active {
+  border-bottom: 2px solid #7dd8e7;
+}
+
+/* ===== Service Cards ===== */
+.service-card {
+  display: block;
+  min-height: 215px;
+  padding: 27px 25px;
+  color: inherit;
+  text-align: right;
+  background: linear-gradient(145deg, rgba(38, 44, 50, .88), rgba(22, 29, 35, .95));
+  border: 1px solid rgba(170, 190, 200, .35);
+  border-radius: 13px;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, .025), 0 5px 18px rgba(0, 0, 0, .25);
+  transition: 0.35s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #72d5e4;
+  box-shadow: 0 0 20px rgba(93, 210, 228, .14);
+}
+
+/* ===== Experience Cards ===== */
+.experience-card {
+  height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(145deg, #111c26, #0d1822);
+  border: 2px solid #63d2e1;
+  border-radius: 18px;
+  box-shadow: 0 0 10px rgba(82, 212, 230, .4), 0 0 25px rgba(82, 212, 230, .12);
+  transition: 0.35s;
+}
+
+.experience-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 18px rgba(82, 212, 230, .55), 0 0 35px rgba(82, 212, 230, .18);
+}
+
+/* ===== Footer link hover ===== */
+.footer-link:hover {
+  color: #7ed8e7;
+  transform: translateX(-3px);
+}
+
+/* ===== Social icons ===== */
+.social-icon:hover {
+  transform: translateY(-3px);
+  background: #a1e6ef;
+}
+
+/* ===== Packages page cards ===== */
+.package-card {
+  position: relative;
+  background: rgba(7, 22, 38, .88);
+  border: 1px solid #536375;
+  border-radius: 25px;
+  padding: 35px 30px 30px;
+  min-height: 510px;
+  display: flex;
+  flex-direction: column;
+  transition: 0.3s;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ===== App Plan cards ===== */
+.app-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 365px;
+  padding: 25px 22px;
+  border: 1px solid rgba(170, 190, 210, .35);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(38, 44, 50, .88), rgba(22, 29, 35, .95));
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, .025), 0 5px 18px rgba(0, 0, 0, .25);
+  backdrop-filter: blur(8px);
+  transition: 0.35s;
+}
+
+.app-plan:hover {
+  transform: translateY(-7px);
+  border-color: rgba(255, 180, 100, .7);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+}
+
+/* ===== About page waves ===== */
+.wave {
+  position: absolute;
+  width: 125%;
+  height: 130px;
+  border-top: 1px solid rgba(190, 198, 210, .2);
+  border-radius: 50%;
+  transform: rotate(9deg);
+}
+
+/* ===== Booking form inputs ===== */
+.form-input {
+  width: 100%;
+  border: 1px solid #47627b;
+  background: #081c30;
+  color: #fff;
+  border-radius: 12px;
+  padding: 14px 15px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #5ee4fa;
+  box-shadow: 0 0 0 2px rgba(94, 228, 250, .1);
+}
+
+/* ===== Start page steps ===== */
+.step-indicator {
+  padding: 9px 15px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .08);
+  color: #9daebe;
+  font-size: 13px;
+}
+
+.step-indicator.active {
+  background: #74d5ff;
+  color: #07131f;
+}
+
+/* ===== Solutions floating icons ===== */
+.tech-icon {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  color: #bcecf4;
+  background: rgba(95, 180, 199, .15);
+  border: 1px solid rgba(137, 214, 229, .4);
+  border-radius: 11px;
+  box-shadow: 0 0 15px rgba(81, 195, 220, .19);
+  backdrop-filter: blur(5px);
+}
+
+.tech-icon svg {
+  width: 29px;
+  height: 29px;
+  stroke: currentColor;
+}
+
+.tech-icon span {
+  font-size: 7px;
+  color: #d5edf1;
+}
+
+/* ===== Quote button ===== */
+.quote-btn {
+  padding: 11px 20px !important;
+  background: #82d3e2 !important;
+  color: #07111c !important;
+  border: none !important;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.quote-btn:hover {
+  background: #a0e5ef !important;
+  transform: translateY(-2px);
+}
+
+/* ===== Back button (about/hagz) ===== */
+.back-home-btn {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #168bd0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+  transition: 0.3s;
+}
+
+.back-home-btn:hover {
+  background: #2499df;
+  transform: scale(1.05);
+}
+
+.home-tooltip {
+  position: absolute;
+  top: 62px;
+  right: 50%;
+  transform: translate(50%, -5px);
+  background: #202936;
+  color: #fff;
+  padding: 8px 17px;
+  white-space: nowrap;
+  font-size: 13px;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s;
+  border: 1px solid #d9d9d9;
+}
+
+.back-home-btn:hover .home-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(50%, 0);
+}
+
+/* ===== Payment plan selector ===== */
+.payment-plan-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(5, 15, 28, .45);
+  cursor: pointer;
+}
+
+/* ===== Pay method in booking ===== */
+.pay-method-label {
+  flex: 1;
+  min-width: 180px;
+  border: 1px solid #3e5870;
+  padding: 17px;
+  border-radius: 13px;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* ===== Booking success card ===== */
+.booking-card {
+  margin: 25px auto;
+  max-width: 600px;
+  background: #f4efdf;
+  color: #17202a;
+  border-radius: 18px;
+  padding: 30px;
+  text-align: right;
+}
+
+/* ===== App plan order button ===== */
+.order-button {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid rgba(100, 170, 255, .8);
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(60, 120, 220, .5), rgba(70, 100, 160, .5));
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+  display: block;
+}
+
+.order-button:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(90deg, #4d8ff5, #ff8b55);
+}
+
+/* ===== About decoration ===== */
+.decoration-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 18px;
+}
+
+.decoration-line::before,
+.decoration-line::after {
+  content: "";
+  width: 105px;
+  height: 1px;
+}
+
+.decoration-line::before {
+  background: linear-gradient(to left, transparent, #c9a979);
+}
+
+.decoration-line::after {
+  background: linear-gradient(to right, transparent, #c9a979);
+}
+
+/* ===== Scroll behavior ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== Responsive utilities ===== */
+@media (max-width: 900px) {
+  .back-home-btn {
+    top: 15px;
+    right: 15px;
+    width: 46px;
+    height: 46px;
+  }
+}

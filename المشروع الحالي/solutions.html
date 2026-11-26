@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حلول الذكاء الاصطناعي | ALDANA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:#07111c;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+header{
+height:73px;
+background:#08131f;
+border-bottom:1px solid #ffffff12;
+}
+
+.navbar{
+max-width:1250px;
+height:100%;
+margin:auto;
+padding:0 30px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{text-decoration:none;color:white;text-align:center}
+.logo-name{font:25px Georgia;letter-spacing:2px}
+.logo-sub{font-size:9px;color:#9db6bf;letter-spacing:4px;margin-top:4px}
+.back-link{color:#91c9d4;text-decoration:none;font-size:14px}
+
+.hero{
+min-height:calc(100vh - 73px);
+position:relative;
+padding:42px 20px;
+background:
+linear-gradient(#03101c30,#03101c30),
+url("rav.png") center/cover no-repeat;
+}
+
+.content{
+width:100%;
+max-width:780px;
+margin:auto;
+position:relative;
+z-index:2;
+}
+
+
+
+.heading{
+width:520px;
+max-width:100%;
+margin:0 auto 25px 0;
+text-align:center;
+direction:rtl;
+}
+
+.heading h1{
+width:100%;
+font-size:31px;
+margin-bottom:13px;
+text-align:center;
+}
+
+.heading p{
+width:100%;
+font-size:16px;
+line-height:1.9;
+color:#e3e9ec;
+text-align:center;
+}
+
+
+
+.main-layout{
+display:grid;
+grid-template-columns:minmax(0,520px) 235px;
+gap:22px;
+align-items:center;
+direction:ltr;
+}
+
+.form-area{
+width:100%;
+direction:rtl;
+}
+
+textarea{
+width:100%;
+height:145px;
+padding:18px 22px;
+color:white;
+background:#061927d9;
+border:1.5px solid #8acbd9;
+border-radius:22px;
+outline:none;
+resize:vertical;
+font-family:Tahoma;
+font-size:15px;
+line-height:1.8;
+}
+
+textarea::placeholder{color:#a6b3b9}
+
+textarea:focus,input:focus{
+border-color:#a2eaf3;
+box-shadow:0 0 15px #5bdced30;
+}
+
+
+
+.phone-row{
+display:flex;
+align-items:center;
+gap:10px;
+margin-top:12px;
+}
+
+.phone-row label{
+font-size:13px;
+white-space:nowrap;
+}
+
+.phone-row input{
+flex:1;
+min-width:0;
+padding:11px;
+background:#061927e8;
+color:white;
+border:1px solid #7dd8e7;
+border-radius:10px;
+outline:none;
+direction:ltr;
+text-align:right;
+font-size:14px;
+}
+
+.phone-row input::placeholder{color:#8799a2}
+
+
+
+.actions{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:11px;
+margin-top:18px;
+}
+
+.submit-btn{
+min-width:310px;
+padding:12px 25px;
+color:white;
+background:linear-gradient(100deg,#087b8c,#1a9cae);
+border:1px solid #64d8e8;
+border-radius:30px;
+font-family:Tahoma;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 17px #37d1e540;
+transition:.3s;
+}
+
+.submit-btn:hover{
+background:#24aabb;
+transform:translateY(-2px);
+}
+
+.example-btn{
+min-width:160px;
+padding:10px 25px;
+color:white;
+background:#06111dcc;
+border:1px solid #699eac;
+border-radius:30px;
+font-family:Tahoma;
+font-size:14px;
+cursor:pointer;
+}
+
+.example-btn:hover{background:#23718266}
+
+
+
+.review-card{
+width:235px;
+min-height:175px;
+padding:23px 19px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+background:linear-gradient(145deg,#5b656de0,#263039ed);
+border:1px solid #ffffff30;
+border-radius:16px;
+direction:rtl;
+text-align:right;
+}
+
+.review-card h2{
+font-size:24px;
+margin-bottom:12px;
+}
+
+.review-card p{
+font-size:14px;
+line-height:1.9;
+}
+
+.message{
+text-align:center;
+margin-top:12px;
+font-size:13px;
+line-height:1.8;
+}
+
+
+
+.floating-icons{
+position:absolute;
+inset:0;
+pointer-events:none;
+z-index:1;
+}
+
+.tech-icon{
+position:absolute;
+width:55px;
+height:55px;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:3px;
+color:#bcecf4;
+background:#5fb4c726;
+border:1px solid #89d6e566;
+border-radius:11px;
+box-shadow:0 0 15px #51c3dc30;
+backdrop-filter:blur(5px);
+}
+
+.tech-icon svg{
+width:29px;
+height:29px;
+stroke:currentColor;
+}
+
+.tech-icon span{
+font-size:7px;
+color:#d5edf1;
+}
+
+.icon-1{top:12%;left:28%}
+.icon-2{top:29%;left:23%}
+.icon-3{top:44%;left:29%}
+.icon-4{bottom:18%;left:35%}
+.icon-5{top:70%;right:35%}
+.icon-6{bottom:10%;left:62%}
+
+
+
+footer{
+padding:13px;
+background:#06111d;
+color:#84939a;
+text-align:center;
+font-size:12px;
+}
+
+
+@media(max-width:900px){
+
+.content{max-width:600px}
+
+.heading{
+width:100%;
+margin:0 0 25px 0;
+}
+
+.main-layout{
+grid-template-columns:1fr;
+direction:rtl;
+}
+
+.review-card{
+width:100%;
+min-height:auto;
+text-align:center;
+}
+
+.heading h1{font-size:27px}
+
+.floating-icons{opacity:.3}
+}
+
+/* الجوال */
+
+@media(max-width:600px){
+
+.navbar{padding:0 15px}
+
+.logo-name{font-size:21px}
+
+.hero{padding:35px 15px}
+
+.heading{
+width:100%;
+margin:0 0 25px 0;
+}
+
+.heading h1{
+font-size:23px;
+line-height:1.7;
+}
+
+.heading p{font-size:14px}
+
+textarea{
+height:140px;
+font-size:14px;
+padding:15px;
+}
+
+.phone-row{flex-wrap:wrap}
+
+.phone-row input{
+flex-basis:100%;
+width:100%;
+}
+
+.submit-btn{
+min-width:0;
+width:100%;
+font-size:14px;
+}
+
+.example-btn{
+min-width:0;
+width:65%;
+}
+
+.review-card h2{font-size:21px}
+
+.tech-icon{transform:scale(.7)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+
+<a href="index.html" class="logo">
+<div class="logo-name">ALDANA</div>
+<div class="logo-sub">SOFTWARE</div>
+</a>
+
+<a href="index.html" class="back-link">العودة للرئيسية</a>
+
+</nav>
+</header>
+
+<main class="hero">
+
+<div class="floating-icons">
+
+<div class="tech-icon icon-1">
+<svg viewBox="0 0 40 40" fill="none">
+<rect x="5" y="9" width="30" height="22" rx="7" stroke-width="1.5"/>
+<path d="M12 17H28M12 22H23M20 5V9M20 31V35" stroke-width="1.5"/>
+</svg>
+<span>Chatbot</span>
+</div>
+
+<div class="tech-icon icon-2">
+<svg viewBox="0 0 40 40" fill="none">
+<path d="M7 30L14 20L20 25L31 10M25 10H31V16" stroke-width="1.7"/>
+<circle cx="14" cy="20" r="2" fill="currentColor"/>
+</svg>
+<span>Machine Learning</span>
+</div>
+
+<div class="tech-icon icon-3">
+<svg viewBox="0 0 40 40" fill="none">
+<path d="M5 33H35M9 29V21H14V29M18 29V14H23V29M27 29V7H32V29M8 14L17 8L23 12L34 3" stroke-width="1.6"/>
+</svg>
+<span>Data Analysis</span>
+</div>
+
+<div class="tech-icon icon-4">
+<svg viewBox="0 0 40 40" fill="none">
+<path d="M4 20C10 9 30 9 36 20C30 31 10 31 4 20Z" stroke-width="1.5"/>
+<circle cx="20" cy="20" r="6" stroke-width="1.5"/>
+</svg>
+<span>Vision Sensor</span>
+</div>
+
+<div class="tech-icon icon-5">
+<svg viewBox="0 0 40 40" fill="none">
+<circle cx="20" cy="8" r="4" stroke-width="1.5"/>
+<circle cx="9" cy="29" r="4" stroke-width="1.5"/>
+<circle cx="31" cy="29" r="4" stroke-width="1.5"/>
+<path d="M18 12L11 25M22 12L29 25M13 29H27" stroke-width="1.5"/>
+</svg>
+<span>AI Network</span>
+</div>
+
+<div class="tech-icon icon-6">
+<svg viewBox="0 0 40 40" fill="none">
+<path d="M6 33H34M9 29V22H15V29M18 29V15H24V29M27 29V7H33V29" stroke-width="1.5"/>
+</svg>
+<span>Data Science</span>
+</div>
+
+</div>
+
+<div class="content">
+
+<div class="heading">
+<h1>اخبرنا عن أدواتك التقنية المطلوبة</h1>
+<p>اكتب حلول الذكاء الاصطناعي التي ترغب في تطبيقها على موقعك الإلكتروني أو تطبيقك</p>
+</div>
+
+<div class="main-layout">
+
+<div class="form-area">
+
+<form id="aiRequestForm">
+
+<textarea
+id="aiIdea"
+placeholder="على سبيل المثال: تطوير روبوت دردشة ذكي، نظام توصية منتجات، أو تكامل التعرف على الصور... (اكتب فكرتك هنا)"
+minlength="5"
+required></textarea>
+
+<div class="phone-row">
+
+<label for="customerPhone">رقم الجوال *</label>
+
+<input
+type="tel"
+id="customerPhone"
+placeholder="05XXXXXXXX"
+pattern="05[0-9]{8}"
+maxlength="10"
+inputmode="numeric"
+required>
+
+</div>
+
+<div class="actions">
+
+<button type="submit" class="submit-btn">
+إرسال للمراجعة (بانتظار التأكيد)
+</button>
+
+<button type="button" class="example-btn" id="exampleBtn">
+أمثلة للحلول
+</button>
+
+</div>
+
+<p class="message" id="formMessage"></p>
+
+</form>
+</div>
+
+<aside class="review-card">
+<h2>قيد المراجعة:</h2>
+<p>قيد المراجعة: فكرتك ستتم مراجعتها من قبل فريقنا للتأكد من إمكانية التنفيذ.</p>
+</aside>
+
+</div>
+</div>
+</main>
+
+<footer>
+جميع الحقوق محفوظة © ALDANA SOFTWARE 2026
+</footer>
+
+<script>
+
+const form=document.getElementById("aiRequestForm");
+const message=document.getElementById("formMessage");
+
+form.addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const idea=document.getElementById("aiIdea").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+
+if(idea.length<5){
+message.style.color="#ff8585";
+message.textContent="يرجى كتابة فكرتك بشكل أوضح.";
+return;
+}
+
+if(!/^05[0-9]{8}$/.test(phone)){
+message.style.color="#ff8585";
+message.textContent="يرجى إدخال رقم جوال سعودي صحيح.";
+return;
+}
+
+message.style.color="#82d3e2";
+message.textContent="تم التحقق من البيانات. سيتم تفعيل استقبال الطلبات بعد ربط قاعدة البيانات.";
+
+});
+
+document.getElementById("exampleBtn").addEventListener("click",function(){
+
+document.getElementById("aiIdea").value=
+"أرغب في تطوير روبوت دردشة ذكي لخدمة العملاء، يستطيع الإجابة عن الاستفسارات وتقديم التوصيات بشكل تلقائي.";
+
+document.getElementById("aiIdea").focus();
+
+});
+
+</script>
+
+</body>
+</html>

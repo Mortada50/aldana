@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALDANA | الباقات</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:'Cairo',sans-serif;
+    background:
+        radial-gradient(circle at 15% 45%,rgba(0,190,255,.18),transparent 25%),
+        radial-gradient(circle at 85% 25%,rgba(0,130,255,.12),transparent 25%),
+        #061426;
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+        radial-gradient(circle,#fff 1px,transparent 1px);
+    background-size:90px 90px;
+    opacity:.15;
+}
+
+header{
+    width:100%;
+    padding:25px 45px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.logo{
+    width:190px;
+    height:auto;
+}
+
+nav{
+    display:flex;
+    gap:35px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+}
+
+nav a.active{
+    color:#63e5ff;
+    border-bottom:3px solid #63e5ff;
+    padding-bottom:8px;
+}
+
+.hero{
+    text-align:center;
+    padding:35px 20px 15px;
+}
+
+.hero h1{
+    font-size:42px;
+    font-weight:800;
+}
+
+.hero h1 span{
+    color:#55def7;
+}
+
+.hero p{
+    margin-top:10px;
+    font-size:21px;
+    color:#ddd;
+}
+
+.packages{
+    max-width:1150px;
+    margin:30px auto 50px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    padding:0 20px;
+}
+
+.card{
+    position:relative;
+    background:rgba(7,22,38,.88);
+    border:1px solid #536375;
+    border-radius:25px;
+    padding:35px 30px 30px;
+    min-height:510px;
+    display:flex;
+    flex-direction:column;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card.simple{
+    border-color:#55dff7;
+}
+
+.card.medium{
+    border-color:#71808d;
+}
+
+.card.pro{
+    border:2px solid #e9ae39;
+}
+
+.badge{
+    position:absolute;
+    top:0;
+    right:0;
+    background:#eab23f;
+    color:#111;
+    padding:8px 25px;
+    border-radius:0 20px 0 20px;
+    font-weight:800;
+}
+
+.icon{
+    text-align:center;
+    font-size:58px;
+    margin:10px 0;
+}
+
+.card h2{
+    text-align:center;
+    font-size:25px;
+}
+
+.simple h2,
+.simple .price{
+    color:#57def5;
+}
+
+.pro h2,
+.pro .price{
+    color:#efb63f;
+}
+
+.price{
+    text-align:center;
+    font-size:36px;
+    font-weight:800;
+    margin:10px 0 20px;
+}
+
+.line{
+    height:1px;
+    background:#42515f;
+    margin-bottom:20px;
+}
+
+.features{
+    list-style:none;
+    flex:1;
+}
+
+.features li{
+    margin:14px 0;
+    font-size:15px;
+}
+
+.features li::before{
+    content:"✓";
+    margin-left:10px;
+    color:#55def7;
+    font-weight:bold;
+}
+
+.pro .features li::before{
+    color:#efb63f;
+}
+
+.book{
+    width:100%;
+    border:0;
+    border-radius:13px;
+    padding:14px;
+    font-family:inherit;
+    font-size:21px;
+    font-weight:800;
+    cursor:pointer;
+    background:#55dff7;
+    color:#071522;
+}
+
+.medium .book{
+    background:#eee;
+}
+
+.pro .book{
+    background:#efb63f;
+}
+
+.bottom{
+    max-width:1280px;
+    margin:0 auto 35px;
+    border:1px solid #354556;
+    border-radius:18px;
+    padding:25px;
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+}
+
+.bottom-item{
+    flex:1;
+    border-left:1px solid #43505d;
+}
+
+.bottom-item:last-child{
+    border-left:0;
+}
+
+.bottom-item strong{
+    display:block;
+    font-size:18px;
+}
+
+.bottom-item span{
+    color:#ddd;
+    font-size:14px;
+}
+
+@media(max-width:900px){
+    .packages{
+        grid-template-columns:1fr;
+        max-width:550px;
+    }
+
+    .bottom{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .bottom-item{
+        border-left:0;
+        border-bottom:1px solid #43505d;
+        padding-bottom:15px;
+    }
+
+    .bottom-item:last-child{
+        border:0;
+    }
+
+    header{
+        padding:20px;
+    }
+
+    .logo{
+        width:140px;
+    }
+
+    nav{
+        gap:15px;
+    }
+    .hero h1{
+        font-size:30px;
+    }
+}
+.back-home {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 9999;
+
+    color: white;
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: bold;
+
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    background: rgba(20,30,45,0.7);
+}
+</style>
+</head>
+
+<body>
+    <a href="index.html" class="back-home">←</a>
+
+<header>
+    <img src="logo.png" class="logo" alt="ALDANA">
+   
+    <nav>
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="#contact">تواصل</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>تطوير المواقع والمنصات الرقمية</h1>
+    <p>حلول رقمية <span>مبتكرة</span> لمستقبل أعمالك</p>
+</section>
+
+<section class="packages">
+
+    <!-- الباقة البسيطة -->
+    <div class="card simple">
+        <div class="icon">▣</div>
+
+        <h2>الباقة البسيطة</h2>
+
+        <div class="price">1650 SR</div>
+
+        <div class="line"></div>
+
+        <ul class="features">
+            <li>تصميم 4 صفحات</li>
+            <li>تصميم متجاوب مع جميع الأجهزة</li>
+            <li>رفع المحتوى الأساسي</li>
+            <li>دعم فني مجاني مرتين فقط</li>
+        </ul>
+
+        <button class="book"
+        onclick="goBooking('الباقة البسيطة','1650')">
+            احجز الآن
+        </button>
+    </div>
+
+
+    <!-- الباقة المتوسطة -->
+    <div class="card medium">
+
+        <div class="icon">▤</div>
+
+        <h2>الباقة المتوسطة</h2>
+
+        <div class="price">3000 SR</div>
+
+        <div class="line"></div>
+
+        <ul class="features">
+            <li>تصميم 6 صفحات</li>
+            <li>تصميم متجاوب مع جميع الأجهزة</li>
+            <li>رفع وتنظيم المحتوى</li>
+            <li>تحسين محركات البحث SEO</li>
+            <li>دعم فني لمدة شهر</li>
+        </ul>
+
+        <button class="book"
+        onclick="goBooking('الباقة المتوسطة','3000')">
+            احجز الآن
+        </button>
+    </div>
+
+
+    <!-- الباقة الاحترافية -->
+    <div class="card pro">
+
+        <div class="badge">الأكثر طلباً</div>
+
+        <div class="icon">⌂</div>
+
+        <h2>الباقة الاحترافية</h2>
+
+        <div class="price">5600 SR</div>
+
+        <div class="line"></div>
+
+        <ul class="features">
+            <li>تصميم صفحات غير محدودة</li>
+            <li>تصميم متقدم واحترافي</li>
+            <li>تحسين محركات البحث SEO</li>
+            <li>ربط تحليلات الموقع</li>
+            <li>نظام إدارة محتوى متكامل</li>
+            <li>دعم فني لمدة 3 أشهر</li>
+        </ul>
+
+        <button class="book"
+        onclick="goBooking('الباقة الاحترافية','5600')">
+            احجز الآن
+        </button>
+    </div>
+
+</section>
+
+
+<div class="bottom">
+
+    <div class="bottom-item">
+        <strong>★ ثقة عملائنا</strong>
+        <span>نجاحك هو هدفنا</span>
+    </div>
+
+    <div class="bottom-item">
+        <strong>↗ حلول تناسبك</strong>
+        <span>نحوّل أفكارك إلى واقع</span>
+    </div>
+
+    <div class="bottom-item">
+        <strong>♧ دعم مستمر</strong>
+        <span>مرافقة دائمة لنجاحك</span>
+    </div>
+
+    <div class="bottom-item">
+        <strong>✓ جودة عالية</strong>
+        <span>تصميم عصري ومميز</span>
+    </div>
+
+    <div class="bottom-item">
+        <strong>ϟ تسليم سريع</strong>
+        <span>في الوقت المحدد</span>
+    </div>
+
+</div>
+
+
+<script>
+function goBooking(packageName, price){
+
+    const url =
+        "booking.html?package=" +
+        encodeURIComponent(packageName) +
+        "&price=" +
+        encodeURIComponent(price);
+
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
