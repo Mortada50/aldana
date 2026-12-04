@@ -138,36 +138,36 @@ ${payment}
   return (
     <>
       {/* Header */}
-      <header style={{ position: 'relative', zIndex: 2, padding: '25px 45px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <img src="/assets/logo.png" style={{ width: '185px' }} alt="ALDANA" />
-        <Link to={ROUTES.WEBSITE_PACKAGES} style={{ color: '#5ee4fa', textDecoration: 'none', fontSize: '17px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+      <header className="booking-header" style={{ position: 'relative', zIndex: 2, padding: '25px 45px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '14px' }}>
+        <img src="/assets/logo.png" style={{ width: '185px', height: 'auto' }} alt="ALDANA" />
+        <Link to={ROUTES.WEBSITE_PACKAGES} style={{ color: '#5ee4fa', textDecoration: 'none', fontSize: '17px', display: 'flex', alignItems: 'center', gap: '6px', whiteSpace: 'nowrap' }}>
           <ArrowRight size={18} />
           <span>العودة للباقات</span>
         </Link>
       </header>
 
       {/* Page Title */}
-      <div style={{ textAlign: 'center', margin: '25px 20px 35px' }}>
+      <div className="booking-hero" style={{ textAlign: 'center', margin: '25px 20px 35px' }}>
         <h1 style={{ fontSize: '38px' }}>تفاصيل الحجز</h1>
         <p style={{ color: '#bbb', marginTop: '8px' }}>أدخل بيانات مشروعك وتفاصيل طلبك للبدء في تنفيذ موقعك</p>
       </div>
 
-      <main style={{ width: 'min(1100px, 94%)', margin: 'auto', position: 'relative', zIndex: 1 }}>
+      <main style={{ width: 'min(1100px, 94%)', margin: 'auto', paddingBottom: '45px', position: 'relative', zIndex: 1 }}>
 
         {/* الباقة المختارة */}
-        <div style={{ border: '1px solid #eab23f', borderRadius: '22px', background: 'rgba(8,25,42,.9)', padding: '25px 30px', marginBottom: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }} className="selected-box">
+        <div style={{ border: '1px solid #eab23f', borderRadius: '22px', background: 'rgba(8,25,42,.9)', padding: '25px 30px', marginBottom: '25px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }} className="selected-box booking-card-box">
           <div>
             <h2 style={{ color: '#efb63f', fontSize: '23px' }}>{packageName}</h2>
             <p>الباقة المختارة لمشروعك</p>
           </div>
-          <div style={{ color: '#efb63f', fontSize: '32px', fontWeight: 800 }}>
+          <div className="selected-price" style={{ color: '#efb63f', fontSize: '32px', fontWeight: 800 }}>
             {packagePrice} SR
           </div>
         </div>
 
         {/* بيانات العميل */}
-        <div style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
-          <div style={sectionTitleStyle}>بيانات العميل</div>
+        <div className="booking-card-box" style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">بيانات العميل</div>
           <div className="form-grid">
             {[
               { id: 'fullName', label: 'الاسم الكامل *', type: 'text', placeholder: 'اكتب اسمك الكامل' },
@@ -184,8 +184,8 @@ ${payment}
         </div>
 
         {/* تفاصيل المشروع */}
-        <div style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
-          <div style={sectionTitleStyle}>تفاصيل المشروع</div>
+        <div className="booking-card-box" style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">تفاصيل المشروع</div>
           <div className="form-grid">
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <label style={{ marginBottom: '8px', fontWeight: 600 }}>نوع الموقع *</label>
@@ -207,8 +207,8 @@ ${payment}
         </div>
 
         {/* ملفات المشروع */}
-        <div style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
-          <div style={sectionTitleStyle}>ملفات المشروع</div>
+        <div className="booking-card-box" style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">ملفات المشروع</div>
           <label style={{ marginBottom: '8px', fontWeight: 600, display: 'block' }}>ارفع الملفات والصور واللوقو</label>
           <input
             type="file"
@@ -218,8 +218,8 @@ ${payment}
             onChange={(e) => setSelectedFiles(Array.from(e.target.files || []))}
           />
           {selectedFiles.length > 0 && (
-            <p style={{ color: '#5de1fa', marginTop: '12px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <Paperclip size={16} color="#5de1fa" />
+            <p style={{ color: '#5de1fa', marginTop: '12px', fontSize: '13px', display: 'flex', alignItems: 'flex-start', gap: '6px', overflowWrap: 'anywhere' }}>
+              <Paperclip size={16} color="#5de1fa" style={{ flexShrink: 0, marginTop: '3px' }} />
               <span>تم اختيار {selectedFiles.length} ملف: {selectedFiles.map((f) => f.name).join('، ')}</span>
             </p>
           )}
@@ -227,8 +227,8 @@ ${payment}
         </div>
 
         {/* الإضافات */}
-        <div style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
-          <div style={sectionTitleStyle}>الإضافات المطلوبة</div>
+        <div className="booking-card-box" style={{ border: '1px solid #334b63', borderRadius: '22px', background: 'rgba(7,23,40,.9)', padding: '35px', marginBottom: '25px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">الإضافات المطلوبة</div>
           <div className="options-grid">
             {BOOKING_EXTRAS.map((extra) => (
               <div key={extra.id} style={{ border: '1px solid #3c566e', borderRadius: '12px', padding: '13px', background: '#091c31' }}>
@@ -242,26 +242,26 @@ ${payment}
         </div>
 
         {/* ملخص الطلب */}
-        <div style={{ border: '1px solid #eab23f', borderRadius: '22px', background: '#08192b', padding: '30px', marginBottom: '25px' }}>
-          <div style={sectionTitleStyle}>ملخص الطلب</div>
+        <div className="booking-card-box" style={{ border: '1px solid #eab23f', borderRadius: '22px', background: '#08192b', padding: '30px', marginBottom: '25px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">ملخص الطلب</div>
           {[
             { label: 'الباقة', value: packageName },
             { label: 'سعر الباقة', value: `${packagePrice} SR` },
             { label: 'الإجمالي', value: `${total} SR`, isTotal: true },
           ].map((row) => (
-            <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', padding: '13px 0', borderBottom: row.isTotal ? 'none' : '1px solid #283c50' }}>
+            <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', padding: '13px 0', borderBottom: row.isTotal ? 'none' : '1px solid #283c50' }}>
               <span>{row.label}</span>
-              <strong style={row.isTotal ? { fontSize: '28px', fontWeight: 800, color: '#efb63f' } : {}}>{row.value}</strong>
+              <strong style={row.isTotal ? { fontSize: '26px', fontWeight: 800, color: '#efb63f' } : {}}>{row.value}</strong>
             </div>
           ))}
         </div>
 
         {/* طريقة الدفع */}
-        <div style={{ border: '1px solid #3e5870', borderRadius: '22px', padding: '30px', background: '#081a2d', marginBottom: '30px' }}>
-          <div style={sectionTitleStyle}>طريقة الدفع</div>
-          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="booking-card-box" style={{ border: '1px solid #3e5870', borderRadius: '22px', padding: '30px', background: '#081a2d', marginBottom: '30px' }}>
+          <div style={sectionTitleStyle} className="booking-sec-title">طريقة الدفع</div>
+          <div className="pay-methods-wrap" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             {PAYMENT_METHODS.map((m) => (
-              <label key={m.value} style={{ flex: 1, minWidth: '180px', border: '1px solid #3e5870', padding: '17px', borderRadius: '13px', cursor: 'pointer', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+              <label key={m.value} className="pay-method-label" style={{ flex: '1 1 200px', border: '1px solid #3e5870', padding: '17px', borderRadius: '13px', cursor: 'pointer', textAlign: 'center', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
                 <input type="radio" name="payment" value={m.value} checked={payment === m.value} onChange={() => setPayment(m.value)} style={{ width: 'auto', marginLeft: '8px' }} />
                 {m.value === 'card' ? <CreditCard size={18} color="#5ee4fa" /> : <Smartphone size={18} color="#5ee4fa" />}
                 <span>{m.label}</span>
@@ -277,6 +277,7 @@ ${payment}
         <button
           onClick={handleSubmit}
           disabled={submitting || submitted}
+          className="booking-submit-btn"
           style={{
             width: '100%', border: 0, borderRadius: '15px', padding: '17px',
             background: '#efb63f', color: '#101820', fontFamily: 'inherit',
@@ -297,6 +298,7 @@ ${payment}
         {submitted && cardData && (
           <div
             ref={successRef}
+            className="booking-success-wrap"
             style={{
               textAlign: 'center', border: '1px solid #55dff7', borderRadius: '22px',
               padding: '45px', marginBottom: '50px', background: '#081a2d', marginTop: '30px',
@@ -307,7 +309,7 @@ ${payment}
             </div>
             <h2 style={{ color: '#5ee4fa', marginBottom: '15px' }}>تم تجهيز طلبك بنجاح</h2>
             <p>هذه بطاقة الحجز الخاصة بك</p>
-            <div style={{ margin: '25px auto', maxWidth: '600px', background: '#f4efdf', color: '#17202a', borderRadius: '18px', padding: '30px', textAlign: 'right' }}>
+            <div className="booking-card" style={{ margin: '25px auto', maxWidth: '600px', background: '#f4efdf', color: '#17202a', borderRadius: '18px', padding: '30px', textAlign: 'right' }}>
               <img src="/assets/logo.png" alt="ALDANA" style={{ display: 'block', width: '130px', margin: '0 auto 20px' }} />
               <h3 style={{ textAlign: 'center', fontSize: '24px', marginBottom: '20px' }}>تأكيد الحجز</h3>
               {[
@@ -319,7 +321,7 @@ ${payment}
                 { label: 'السعر', value: `${cardData.price} SR` },
                 { label: 'حالة الحجز', value: 'بانتظار إتمام الدفع' },
               ].map((row) => (
-                <p key={row.label} style={{ padding: '8px 0', borderBottom: '1px solid #ddd' }}>
+                <p key={row.label} style={{ padding: '8px 0', borderBottom: '1px solid #ddd', overflowWrap: 'anywhere' }}>
                   <strong>{row.label}:</strong> {row.value}
                 </p>
               ))}
@@ -347,13 +349,21 @@ ${payment}
           box-shadow: 0 0 0 2px rgba(94,228,250,.1);
         }
         @media (max-width: 700px) {
-          header { padding: 20px !important; }
-          header img { width: 140px !important; }
-          .form-grid { grid-template-columns: 1fr !important; }
+          .booking-header { padding: 18px 16px !important; }
+          .booking-header img { width: 130px !important; }
+          .booking-header a { font-size: 14px !important; }
+          .booking-hero { margin: 15px 16px 25px !important; }
+          .booking-hero h1 { font-size: 28px !important; }
+          .booking-card-box { padding: 20px 16px !important; border-radius: 16px !important; }
+          .booking-sec-title { font-size: 20px !important; margin-bottom: 18px !important; }
+          .form-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
           .form-grid > div:last-child { grid-column: auto !important; }
           .options-grid { grid-template-columns: 1fr !important; }
           .selected-box { flex-direction: column; gap: 10px; text-align: center; }
-          h1 { font-size: 29px !important; }
+          .selected-price { font-size: 26px !important; }
+          .pay-method-label { min-width: 100% !important; }
+          .booking-submit-btn { font-size: 17px !important; padding: 14px !important; }
+          .booking-success-wrap { padding: 24px 16px !important; }
         }
       `}</style>
     </>

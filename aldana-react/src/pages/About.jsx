@@ -22,9 +22,11 @@ export default function About() {
 
   return (
     <section
+      className="about-section"
       style={{
         minHeight: '100vh',
         position: 'relative',
+        overflowX: 'hidden',
         paddingBottom: '85px',
         background: `
           radial-gradient(circle at 50% 45%, rgba(25,42,67,.45), transparent 55%),
@@ -58,6 +60,7 @@ export default function About() {
 
       {/* المحتوى */}
       <main
+        className="about-main"
         style={{
           width: 'min(740px, 90%)',
           margin: '0 auto',
@@ -72,12 +75,13 @@ export default function About() {
           <Sparkles size={20} color="#d7b37d" />
         </div>
 
-        <h1 style={{ color: '#d8b27b', fontSize: '49px', fontWeight: 500, marginBottom: '13px' }}>
+        <h1 className="about-h1" style={{ color: '#d8b27b', fontSize: '49px', fontWeight: 500, marginBottom: '13px' }}>
           من نحن
         </h1>
         <div style={{ width: '43px', height: '2px', background: '#c9a979', margin: '0 auto 27px' }} />
 
         <p
+          className="about-p"
           style={{
             maxWidth: '660px',
             margin: '0 auto',
@@ -88,13 +92,14 @@ export default function About() {
           }}
         >
           في الدانه، نؤمن أن التقنية ليست مجرد أدوات،
-          <br />
+          <br className="about-br" />{' '}
           بل وسيلة لصناعة أفكار أفضل وبناء أعمال أقوى.
         </p>
 
         <div style={{ width: '43px', height: '2px', background: '#c9a979', margin: '27px auto' }} />
 
         <p
+          className="about-p"
           style={{
             maxWidth: '660px',
             margin: '0 auto',
@@ -105,15 +110,16 @@ export default function About() {
           }}
         >
           نطوّر مواقع وتطبيقات وأنظمة رقمية تجمع بين
-          <br />
+          <br className="about-br" />{' '}
           التصميم والبرمجة والابتكار، ونحوّل الأفكار من
-          <br />
+          <br className="about-br" />{' '}
           مجرد تصور إلى تجربة رقمية متكاملة.
         </p>
 
         <div style={{ width: '43px', height: '2px', background: '#c9a979', margin: '27px auto' }} />
 
         <p
+          className="about-p"
           style={{
             maxWidth: '660px',
             margin: '0 auto',
@@ -124,9 +130,9 @@ export default function About() {
           }}
         >
           نهتم بأن يكون كل مشروع مختلفًا، لذلك نبني
-          <br />
+          <br className="about-br" />{' '}
           حلولنا بما يتناسب مع احتياجك وطبيعة عملك
-          <br />
+          <br className="about-br" />{' '}
           وطموحك.
         </p>
 
@@ -222,18 +228,19 @@ export default function About() {
         @media (max-width: 900px) {
           .logo-area { height: 185px !important; }
           .logo-area img { width: 180px !important; }
-          h1 { font-size: 43px !important; }
-          p { font-size: 17px !important; }
+          .about-h1 { font-size: 43px !important; }
+          .about-p { font-size: 17px !important; }
         }
         @media (max-width: 600px) {
           .back-home-btn { top: 15px !important; right: 15px !important; width: 46px !important; height: 46px !important; }
           .logo-area { height: 165px !important; }
           .logo-area img { width: 155px !important; }
-          main { width: 88% !important; padding-top: 35px !important; }
+          .about-main { width: 88% !important; padding-top: 35px !important; }
           .decoration-line { gap: 13px !important; }
           .decoration-line::before, .decoration-line::after { width: 65px !important; }
-          h1 { font-size: 36px !important; }
-          p { font-size: 15px !important; }
+          .about-h1 { font-size: 34px !important; }
+          .about-p { font-size: 15px !important; line-height: 1.9 !important; }
+          .about-br { display: none; }
         }
       `}</style>
     </section>

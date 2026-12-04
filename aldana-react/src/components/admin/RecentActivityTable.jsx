@@ -85,9 +85,9 @@ export default function RecentActivityTable({ activities = [], loading }) {
         </div>
 
         {/* Filters and Search */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
           {/* Category Tabs */}
-          <div className="flex items-center p-1 rounded-xl bg-white/5 border border-white/10 text-xs">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white/5 border border-white/10 text-xs">
             <button
               onClick={() => setFilterType('all')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
@@ -131,14 +131,14 @@ export default function RecentActivityTable({ activities = [], loading }) {
           </div>
 
           {/* Search Input */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="بحث برقم الطلب، العميل..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-44 sm:w-56 pr-9 pl-3 py-1.5 text-xs bg-black/30 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-[#5de1fa]/50"
+              className="w-full sm:w-56 pr-9 pl-3 py-1.5 text-xs bg-black/30 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-[#5de1fa]/50"
             />
           </div>
         </div>
