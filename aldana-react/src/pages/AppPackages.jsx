@@ -47,14 +47,14 @@ export default function AppPackages() {
       </Link>
 
       {/* Header */}
-      <header style={{ paddingTop: '25px', marginBottom: '35px', textAlign: 'center' }}>
+      <header className="app-pkg-header" style={{ paddingTop: '30px', paddingInline: '80px', marginBottom: '35px', textAlign: 'center' }}>
         <h1 style={{ marginBottom: '10px', fontSize: '38px', textShadow: '0 3px 15px rgba(0,0,0,.5)' }}>
           باقات تطوير التطبيقات
         </h1>
         <p style={{ color: 'rgba(255,255,255,.75)', fontSize: '17px', lineHeight: '1.7' }}>
           وعلى أيدي أصدق تطوير التطبيقات من البداية إلى دعم التطبيق
-          <br />
-          مع التركيز على تجربة مستخدم فعّالة.
+          <br className="app-pkg-br" />
+          {' '}مع التركيز على تجربة مستخدم فعّالة.
         </p>
       </header>
 
@@ -66,9 +66,10 @@ export default function AppPackages() {
           gridTemplateColumns: 'repeat(3, 1fr)',
           alignItems: 'stretch',
           gap: '22px',
-          width: '90%',
-          maxWidth: '1000px',
+          width: '92%',
+          maxWidth: '1050px',
           margin: '0 auto',
+          paddingBottom: '60px',
         }}
       >
         {appPackages.map((plan) => (
@@ -81,11 +82,16 @@ export default function AppPackages() {
           transform: translateX(5px);
           background: rgba(40,90,150,.8) !important;
         }
-        @media (max-width: 850px) {
+        @media (max-width: 1024px) {
+          .plans-grid { grid-template-columns: repeat(2, 1fr) !important; max-width: 760px !important; }
+        }
+        @media (max-width: 768px) {
           .plans-grid { grid-template-columns: 1fr !important; max-width: 450px !important; }
-          header h1 { font-size: 30px !important; }
-          header p { font-size: 15px !important; }
-          .back-btn-circle { top: 15px !important; right: 15px !important; }
+          .app-pkg-header { padding-top: 78px !important; padding-inline: 18px !important; margin-bottom: 24px !important; }
+          .app-pkg-header h1 { font-size: 28px !important; }
+          .app-pkg-header p { font-size: 15px !important; }
+          .app-pkg-br { display: none; }
+          .back-btn-circle { top: 15px !important; right: 15px !important; width: 42px !important; height: 42px !important; }
         }
       `}</style>
     </>

@@ -11,12 +11,19 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
   font-family: Tahoma, Arial, sans-serif;
   overflow-x: hidden;
+  width: 100%;
   direction: rtl;
+}
+
+input[type="file"] {
+  max-width: 100%;
 }
 
 a {
@@ -433,5 +440,27 @@ html {
     right: 15px;
     width: 46px;
     height: 46px;
+  }
+  .body-app-packages,
+  .body-start {
+    background-attachment: scroll;
+  }
+  .package-card {
+    min-height: auto;
+  }
+  .app-plan {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .package-card {
+    padding: 28px 20px 24px;
+  }
+  .app-plan {
+    padding: 20px 18px;
+  }
+  .booking-card {
+    padding: 20px 16px;
   }
 }

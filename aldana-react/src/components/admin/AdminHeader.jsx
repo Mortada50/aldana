@@ -6,29 +6,29 @@ export default function AdminHeader({ onOpenSidebar, onRefresh, isRefreshing, ti
   const { admin, logout } = useAdminAuth();
 
   return (
-    <header className="sticky top-0 z-30 bg-[#07111c]/80 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <header className="sticky top-0 z-30 bg-[#07111c]/80 backdrop-blur-md border-b border-white/10 px-3 sm:px-4 lg:px-8 py-3.5 flex items-center justify-between gap-2">
       {/* Right Side: Mobile Toggle & Page Title */}
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenSidebar}
-          className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-white/5 border border-white/10"
+          className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white bg-white/5 border border-white/10 shrink-0"
           aria-label="فتح القائمة"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <div>
-          <h1 className="text-lg lg:text-xl font-bold text-white flex items-center gap-2">
+        <div className="min-w-0">
+          <h1 className="text-base sm:text-lg lg:text-xl font-bold text-white truncate">
             {title || 'لوحة التحكم والتحليلات'}
           </h1>
-          <p className="hidden sm:block text-xs text-slate-400 mt-0.5">
+          <p className="hidden sm:block text-xs text-slate-400 mt-0.5 truncate">
             متابعة فورية للطلبات، العقود، والملفات السحابية
           </p>
         </div>
       </div>
 
       {/* Left Side: System Status, Refresh, and User Profile */}
-      <div className="flex items-center gap-2.5 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-4 shrink-0">
         {/* Supabase Status Pill */}
         <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
           <Radio className="w-3.5 h-3.5 animate-pulse" />

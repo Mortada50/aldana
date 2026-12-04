@@ -120,27 +120,28 @@ export default function StartProject() {
 
   return (
     <>
-      <Link to={ROUTES.APP_PACKAGES} style={{
+      <Link to={ROUTES.APP_PACKAGES} className="start-back-btn" style={{
         position: 'fixed', top: '22px', right: '25px', width: '45px', height: '45px',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        borderRadius: '50%', background: 'rgba(15,30,50,.7)',
+        borderRadius: '50%', background: 'rgba(15,30,50,.85)',
         border: '1px solid rgba(255,255,255,.2)', color: 'white',
+        backdropFilter: 'blur(8px)',
         textDecoration: 'none', zIndex: 10,
       }}>
         <ArrowRight size={22} color="#fff" strokeWidth={2.5} />
       </Link>
 
-      <div style={{ width: '92%', maxWidth: '980px', margin: 'auto', padding: '40px 0 60px' }}>
+      <div className="start-container" style={{ width: '92%', maxWidth: '980px', margin: 'auto', padding: '40px 0 60px' }}>
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '28px' }}>
+        <div className="start-header" style={{ textAlign: 'center', marginBottom: '28px', paddingInline: '55px' }}>
           <h1 style={{ fontSize: '32px', marginBottom: '8px' }}>ابدأ مشروع تطبيقك</h1>
           <p style={{ color: '#b9c8d8' }}>أدخل بيانات مشروعك وسنبدأ معك خطوة بخطوة</p>
         </div>
 
         {/* Steps */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '25px', flexWrap: 'wrap' }}>
+        <div className="start-steps" style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '25px', flexWrap: 'wrap' }}>
           {stepLabels.map((label, i) => (
-            <div key={i} style={{
+            <div key={i} className="start-step-pill" style={{
               padding: '9px 15px', borderRadius: '20px', fontSize: '13px',
               background: currentPage === i + 1 ? '#74d5ff' : 'rgba(255,255,255,.08)',
               color: currentPage === i + 1 ? '#07131f' : '#9daebe',
@@ -148,7 +149,7 @@ export default function StartProject() {
           ))}
         </div>
 
-        <div style={cardStyle}>
+        <div className="start-card" style={cardStyle}>
           {/* ======= الخطوة الأولى: بيانات المشروع ======= */}
           {currentPage === 1 && (
             <section>
@@ -235,8 +236,8 @@ export default function StartProject() {
                     />
                   </div>
                   {projectFiles.length > 0 && (
-                    <small style={{ color: '#74d5ff', marginTop: '6px', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <Paperclip size={15} color="#74d5ff" />
+                    <small style={{ color: '#74d5ff', marginTop: '6px', fontSize: '13px', display: 'flex', alignItems: 'flex-start', gap: '6px', overflowWrap: 'anywhere' }}>
+                      <Paperclip size={15} color="#74d5ff" style={{ flexShrink: 0, marginTop: '3px' }} />
                       <span>تم اختيار {projectFiles.length} ملف: {projectFiles.map((f) => f.name).join('، ')}</span>
                     </small>
                   )}
@@ -266,7 +267,7 @@ export default function StartProject() {
                 يرجى قراءة البنود والموافقة عليها قبل متابعة الطلب.
               </div>
 
-              <div style={{ marginTop: '25px', padding: '22px', borderRadius: '14px', background: 'rgba(5,15,28,.32)', border: '1px solid rgba(255,255,255,.12)' }}>
+              <div className="start-inner-box" style={{ marginTop: '25px', padding: '22px', borderRadius: '14px', background: 'rgba(5,15,28,.32)', border: '1px solid rgba(255,255,255,.12)' }}>
                 <h3 style={{ marginBottom: '15px', fontSize: '20px' }}>بنود تنفيذ المشروع</h3>
                 <div style={{ color: '#d8e3ee', lineHeight: '1.8', fontSize: '14px' }}>
                   {[
@@ -294,7 +295,7 @@ export default function StartProject() {
               </div>
 
               {/* طريقة الدفع */}
-              <div style={{ marginTop: '25px', padding: '22px', borderRadius: '14px', background: 'rgba(5,15,28,.32)', border: '1px solid rgba(255,255,255,.12)' }}>
+              <div className="start-inner-box" style={{ marginTop: '25px', padding: '22px', borderRadius: '14px', background: 'rgba(5,15,28,.32)', border: '1px solid rgba(255,255,255,.12)' }}>
                 <h3 style={{ marginBottom: '15px', fontSize: '20px' }}>طريقة الدفع</h3>
                 <div className="payment-plans-grid">
                   {[
@@ -326,7 +327,7 @@ export default function StartProject() {
                 </div>
 
                 {/* السعر */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '15px', marginTop: '20px', padding: '20px', borderRadius: '12px', background: 'rgba(116,213,255,.1)', border: '1px solid rgba(116,213,255,.3)', fontSize: '20px', fontWeight: 'bold' }}>
+                <div className="start-amount-box" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: '20px', padding: '20px', borderRadius: '12px', background: 'rgba(116,213,255,.1)', border: '1px solid rgba(116,213,255,.3)', fontSize: '20px', fontWeight: 'bold' }}>
                   <span>المبلغ المستحق</span>
                   <span>{price}</span>
                 </div>
@@ -357,14 +358,14 @@ export default function StartProject() {
                   { label: 'طريقة الدفع', value: paymentPlan === 'full' ? 'دفعة كاملة' : 'دفعتان 50% + 50%' },
                   { label: 'الخصم', value: discountApplied ? '30%' : 'لا يوجد' },
                 ].map((row) => (
-                  <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', gap: '20px', padding: '13px 0', borderBottom: '1px solid rgba(255,255,255,.1)', color: '#d8e3ee' }}>
+                  <div key={row.label} className="start-summary-row" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px 20px', padding: '13px 0', borderBottom: '1px solid rgba(255,255,255,.1)', color: '#d8e3ee' }}>
                     <span>{row.label}</span>
-                    <span style={{ fontWeight: 'bold', color: 'white', textAlign: 'left' }}>{row.value || '-'}</span>
+                    <span style={{ fontWeight: 'bold', color: 'white', textAlign: 'left', overflowWrap: 'anywhere' }}>{row.value || '-'}</span>
                   </div>
                 ))}
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '15px', marginTop: '20px', padding: '20px', borderRadius: '12px', background: 'rgba(116,213,255,.1)', border: '1px solid rgba(116,213,255,.3)', fontSize: '20px', fontWeight: 'bold' }}>
+              <div className="start-amount-box" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: '20px', padding: '20px', borderRadius: '12px', background: 'rgba(116,213,255,.1)', border: '1px solid rgba(116,213,255,.3)', fontSize: '20px', fontWeight: 'bold' }}>
                 <span>المبلغ المستحق</span>
                 <span>{price}</span>
               </div>
@@ -430,13 +431,20 @@ export default function StartProject() {
           border-color: rgba(116,213,255,.6) !important;
         }
         @media (max-width: 700px) {
+          .start-back-btn { top: 15px !important; right: 15px !important; width: 42px !important; height: 42px !important; }
+          .start-container { width: 94% !important; padding: 74px 0 45px !important; }
+          .start-header { padding-inline: 0 !important; margin-bottom: 20px !important; }
+          .start-header h1 { font-size: 26px !important; }
+          .start-step-pill { padding: 7px 11px !important; font-size: 12px !important; }
+          .start-card { padding: 20px 15px !important; border-radius: 14px !important; }
+          .start-inner-box { padding: 16px 14px !important; }
+          .start-amount-box { padding: 15px !important; font-size: 17px !important; }
           .start-grid { grid-template-columns: 1fr !important; }
           .start-grid > div[style*="1 / -1"] { grid-column: auto !important; }
           .payment-plans-grid { grid-template-columns: 1fr !important; }
           .btn-row { flex-direction: column !important; }
           .coupon-row { flex-direction: column !important; }
           .coupon-row button { flex: auto !important; }
-          h1 { font-size: 27px !important; }
         }
       `}</style>
     </>

@@ -95,9 +95,11 @@ export default function AISolutions() {
       <NavbarText />
 
       <main
+        className="ai-main"
         style={{
           minHeight: 'calc(100vh - 73px)',
           position: 'relative',
+          overflow: 'hidden',
           padding: '42px 20px',
           background: `
             linear-gradient(#03101c30, #03101c30),
@@ -219,6 +221,8 @@ export default function AISolutions() {
                     accept="image/*,.pdf,.doc,.docx,.zip,.rar"
                     onChange={(e) => setAiFiles(Array.from(e.target.files || []))}
                     style={{
+                      width: '100%',
+                      maxWidth: '100%',
                       padding: '8px 12px',
                       background: 'rgba(6,25,39,.91)',
                       color: 'white',
@@ -230,8 +234,8 @@ export default function AISolutions() {
                     }}
                   />
                   {aiFiles.length > 0 && (
-                    <small style={{ color: '#62e09b', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <Paperclip size={14} color="#62e09b" />
+                    <small style={{ color: '#62e09b', fontSize: '12px', display: 'flex', alignItems: 'flex-start', gap: '5px', overflowWrap: 'anywhere' }}>
+                      <Paperclip size={14} color="#62e09b" style={{ flexShrink: 0, marginTop: '2px' }} />
                       <span>تم اختيار {aiFiles.length} ملف: {aiFiles.map((f) => f.name).join('، ')}</span>
                     </small>
                   )}
@@ -241,8 +245,9 @@ export default function AISolutions() {
                   <button
                     type="submit"
                     style={{
-                      minWidth: '310px',
-                      padding: '12px 25px',
+                      width: '100%',
+                      maxWidth: '340px',
+                      padding: '12px 20px',
                       color: 'white',
                       background: 'linear-gradient(100deg, #087b8c, #1a9cae)',
                       border: '1px solid #64d8e8',
@@ -290,6 +295,7 @@ export default function AISolutions() {
 
             {/* بطاقة المراجعة */}
             <aside
+              className="ai-aside"
               style={{
                 width: '235px',
                 minHeight: '175px',
@@ -320,23 +326,24 @@ export default function AISolutions() {
       <style>{`
         .submit-ai-btn:hover { background: #24aabb !important; transform: translateY(-2px); }
         .example-ai-btn:hover { background: rgba(35,113,130,.4) !important; }
-        textarea:focus, input:focus { border-color: #a2eaf3 !important; box-shadow: 0 0 15px rgba(91,220,237,.19); }
+        .ai-main textarea:focus, .ai-main input:focus { border-color: #a2eaf3 !important; box-shadow: 0 0 15px rgba(91,220,237,.19); }
         @media (max-width: 900px) {
           .ai-layout { grid-template-columns: 1fr !important; direction: rtl !important; }
-          aside { width: 100% !important; min-height: auto !important; text-align: center !important; }
+          .ai-aside { width: 100% !important; min-height: auto !important; text-align: center !important; }
           .ai-heading { width: 100% !important; margin: 0 0 25px 0 !important; }
-          h1 { font-size: 27px !important; }
-          .floating-icons-wrap { opacity: .3; }
+          .ai-heading h1 { font-size: 27px !important; }
+          .floating-icons-wrap { opacity: .25; }
         }
         @media (max-width: 600px) {
-          main { padding: 35px 15px !important; }
-          h1 { font-size: 23px !important; line-height: 1.7; }
-          p { font-size: 14px !important; }
-          textarea { height: 140px !important; font-size: 14px !important; padding: 15px !important; }
+          .ai-main { padding: 30px 15px !important; }
+          .ai-heading h1 { font-size: 22px !important; line-height: 1.6; }
+          .ai-heading p { font-size: 14px !important; }
+          .ai-main textarea { height: 140px !important; font-size: 14px !important; padding: 15px !important; }
           .phone-row-ai { flex-wrap: wrap; }
           .phone-row-ai input { flex-basis: 100%; width: 100%; }
-          .submit-ai-btn { min-width: 0 !important; width: 100% !important; font-size: 14px !important; }
-          .example-ai-btn { min-width: 0 !important; width: 65% !important; }
+          .submit-ai-btn { max-width: 100% !important; width: 100% !important; font-size: 14px !important; }
+          .example-ai-btn { min-width: 0 !important; width: 100% !important; max-width: 240px; }
+          .floating-icons-wrap { opacity: .15; }
         }
       `}</style>
     </>

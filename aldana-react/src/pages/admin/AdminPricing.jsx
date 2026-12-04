@@ -151,40 +151,40 @@ export default function AdminPricing() {
         </div>
 
         {/* Tabs */}
-        <div className="flex items-center p-1 rounded-2xl bg-white/5 border border-white/10 text-xs">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-white/5 border border-white/10 text-xs">
           <button
             onClick={() => setActiveTab('websites')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl transition-all cursor-pointer ${
               activeTab === 'websites'
                 ? 'bg-[#5de1fa]/20 text-[#5de1fa] font-bold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Globe className="w-4 h-4" />
+            <Globe className="w-4 h-4 shrink-0" />
             <span>باقات المواقع ({websites.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('applications')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl transition-all cursor-pointer ${
               activeTab === 'applications'
                 ? 'bg-[#f59e0b]/20 text-[#f59e0b] font-bold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Smartphone className="w-4 h-4" />
+            <Smartphone className="w-4 h-4 shrink-0" />
             <span>باقات التطبيقات ({applications.length})</span>
           </button>
 
           <button
             onClick={() => setActiveTab('coupon')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl transition-all cursor-pointer ${
               activeTab === 'coupon'
                 ? 'bg-[#a855f7]/20 text-[#a855f7] font-bold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Percent className="w-4 h-4" />
+            <Percent className="w-4 h-4 shrink-0" />
             <span>كوبونات الخصم</span>
           </button>
         </div>
@@ -268,7 +268,7 @@ export default function AdminPricing() {
         </div>
       ) : (
         /* Packages Cards Grid */
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {loading ? (
             <div className="col-span-3 py-16 text-center text-slate-400">
               جاري تحميل الباقات...

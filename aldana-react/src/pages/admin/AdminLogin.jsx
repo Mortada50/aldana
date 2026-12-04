@@ -60,6 +60,7 @@ export default function AdminLogin() {
 
   return (
     <div
+      className="admin-login-wrap"
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -77,17 +78,19 @@ export default function AdminLogin() {
       {/* رابط العودة للموقع */}
       <Link
         to={ROUTES.HOME}
+        className="admin-login-back"
         style={{
           position: 'fixed',
           top: '25px',
           right: '30px',
+          zIndex: 20,
           color: '#8acbd9',
           textDecoration: 'none',
           fontSize: '14px',
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          background: 'rgba(15,30,50,.6)',
+          background: 'rgba(15,30,50,.85)',
           border: '1px solid rgba(255,255,255,.15)',
           padding: '8px 16px',
           borderRadius: '20px',
@@ -100,6 +103,7 @@ export default function AdminLogin() {
       </Link>
 
       <div
+        className="admin-login-card"
         style={{
           width: '100%',
           maxWidth: '440px',
@@ -296,6 +300,22 @@ export default function AdminLogin() {
         input:focus {
           border-color: #5ee4fa !important;
           box-shadow: 0 0 14px rgba(94,228,250,.25) !important;
+        }
+        @media (max-width: 600px) {
+          .admin-login-wrap {
+            padding: 82px 16px 28px !important;
+            align-items: flex-start !important;
+          }
+          .admin-login-back {
+            top: 16px !important;
+            right: 16px !important;
+            font-size: 13px !important;
+            padding: 7px 14px !important;
+          }
+          .admin-login-card {
+            padding: 28px 20px !important;
+            border-radius: 18px !important;
+          }
         }
       `}</style>
     </div>

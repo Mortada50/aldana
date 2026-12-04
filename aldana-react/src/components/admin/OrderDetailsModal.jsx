@@ -72,10 +72,10 @@ export default function OrderDetailsModal({
     : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-md overflow-y-auto">
       <div
         dir="rtl"
-        className="relative w-full max-w-2xl bg-[#091524] border border-white/15 rounded-3xl shadow-2xl p-6 sm:p-8 my-8 text-white max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-2xl bg-[#091524] border border-white/15 rounded-2xl sm:rounded-3xl shadow-2xl p-5 sm:p-8 my-4 sm:my-8 text-white max-h-[92vh] overflow-y-auto"
       >
         {/* Header */}
         <div className="flex items-start justify-between pb-5 border-b border-white/10 gap-4">
